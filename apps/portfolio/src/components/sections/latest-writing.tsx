@@ -84,38 +84,45 @@ export function ArticlesList({
           >
             <Link
               href={`/articles/${article.slug}`}
-              className="relative z-10 flex items-start justify-between gap-6 py-10"
+              className="group relative z-10 flex items-center justify-between gap-8 py-10 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             >
-              <div className="flex-1 space-y-5">
-                <div className="flex items-center gap-3">
-                  {showPinIcon && article.pinned && (
-                    <Pin className="text-foreground size-5" />
-                  )}
-                  <h3 className="text-xl leading-snug md:text-2xl">{article.title}</h3>
+              <div className="flex-1 space-y-4">
+                <div className="space-y-2">
+                  <span className="text-muted-foreground block text-sm">
+                    {new Date(article.date).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                    })}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    {showPinIcon && article.pinned && (
+                      <Pin className="text-foreground size-5 shrink-0" />
+                    )}
+                    <h3 className="text-xl leading-snug text-balance md:text-2xl">
+                      {article.title}
+                    </h3>
+                  </div>
                 </div>
-                <span className="text-muted-foreground block text-sm">
-                  {new Date(article.date).toLocaleDateString('en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric',
-                  })}
-                </span>
-                <p className="text-muted-foreground text-base leading-relaxed">
+                <p className="text-muted-foreground line-clamp-3 text-base leading-relaxed">
                   {article.description}
                 </p>
               </div>
               {article.image && (
-                <div className="bg-muted relative hidden aspect-video w-64 shrink-0 self-start overflow-hidden rounded-xl md:block">
+                <div className="bg-muted outline-foreground/10 relative hidden aspect-video w-72 shrink-0 overflow-hidden rounded-xl outline -outline-offset-1 md:block">
                   <Image
                     src={article.image}
-                    alt={article.title}
+                    alt=""
                     fill
-                    sizes="256px"
-                    className="object-cover"
+                    sizes="288px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                 </div>
               )}
-              <ArrowRight className="size-5 shrink-0 text-muted-foreground" />
+              <ArrowRight
+                aria-hidden="true"
+                className="text-muted-foreground group-hover:text-foreground size-5 shrink-0 transition-transform group-hover:translate-x-0.5"
+              />
             </Link>
           </motion.li>
         ))}
