@@ -327,6 +327,24 @@
   --warning-base: oklch(0.96 0 0);
 }
 
+/* What I do: follows the page theme. --primary is the accent the visitor picks
+   (set inline by the section); --what-i-do-ink is that accent darkened enough to
+   read on a light page. Shadows are rgba because motion animates them. */
+.what-i-do {
+  --primary-foreground: oklch(0 0 0);
+  --what-i-do-ink: color-mix(in oklch, var(--primary) 68%, black);
+  --shadow-rest: 0 4px 12px -4px rgba(0, 0, 0, 0.12);
+  --shadow-lift: 0 18px 40px -8px rgba(0, 0, 0, 0.25);
+  /* depth in light mode; dark mode relies on the edge light */
+  --panel-shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px -12px oklch(0 0 0 / 0.12);
+}
+:is(.dark, .drawing-dark) .what-i-do {
+  --what-i-do-ink: var(--primary);
+  --shadow-rest: 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 18px 40px -8px rgba(0, 0, 0, 0.9);
+  --panel-shadow: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -375,6 +393,35 @@ body {
   }
   .hero-padding {
     @apply py-15 md:py-20 lg:py-30;
+  }
+  /* Panel edge and face: a light that follows the pointer (--x, --y) */
+  .what-i-do-edge {
+    border-radius: 20px;
+    box-shadow: var(--panel-shadow);
+    background:
+      radial-gradient(260px circle at var(--x, -300px) var(--y, -300px), var(--primary), transparent 70%),
+      color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+  }
+  .what-i-do-face {
+    border-radius: 19px;
+    background:
+      radial-gradient(420px circle at var(--x, -500px) var(--y, -500px), color-mix(in srgb, var(--primary) 7%, transparent), transparent 65%),
+      var(--card);
+  }
+  .what-i-do-grid {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--muted-foreground) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--muted-foreground) 7%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center;
+  }
+  @media (prefers-contrast: more) {
+    .what-i-do-edge {
+      background: var(--muted-foreground);
+    }
+    .what-i-do-face {
+      background: var(--background);
+    }
   }
   .link-underline {
     @apply decoration-border hover:decoration-foreground underline decoration-dotted underline-offset-4 transition-[color,text-decoration-color,text-underline-offset] duration-300 hover:underline-offset-6 rounded-xs outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;

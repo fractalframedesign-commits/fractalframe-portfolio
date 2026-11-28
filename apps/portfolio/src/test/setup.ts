@@ -34,3 +34,15 @@ if (
 ) {
   document.elementFromPoint = () => null;
 }
+
+// The What I do particle canvas resizes with ResizeObserver, which jsdom lacks
+if (
+  typeof window !== 'undefined' &&
+  typeof window.ResizeObserver === 'undefined'
+) {
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver;
+}
