@@ -1,69 +1,85 @@
 ---
-title: 'Proactive UX: designing for what users need before they know they need it'
+title: 'Stop waiting for the user to ask'
 slug: proactive-ux
-description: Reactive design waits for the user to arrive. Proactive design meets them on the way, reading patterns, context, and timing well enough to be useful before being asked.
+description: Most products work well once the user gets to them. Proactive design goes one step further. It reads the clock and the habit, and has the next thing ready before the user goes looking for it.
 date: 2026-07-18
 image: /images/articles/proactive-ux/hero-path.jpg
 ---
 
-![Reactive design waits for the user to arrive. Proactive design meets them on the way.](/images/articles/proactive-ux/hero-path.jpg)
+![A lit lamp further down the path, ahead of the person walking.](/images/articles/proactive-ux/hero-path.jpg)
 
-There is a version of good UX that most teams have mastered. Make every screen clear, every flow obvious, every action cheap. Remove the obstacles between the user and what they want to do. This is reactive design. It responds to intent. It is necessary, and it is not sufficient.
+You open the airline app two hours before your flight. You tap Trips. You find the booking. You scroll for the check-in button. The app knew the flight time the whole way through. It just waited for you to do the walking.
 
-The next level is proactive design: interfaces that surface what users need before users have said what they need. Not mind reading. Pattern reading. The system already knows the time, the calendar, the location, the recent activity. The question is whether the design uses any of it.
+Most teams are good at the screen in front of the user. Clear labels. Short flows. That is reactive design. It answers well once the user asks. It has nothing to say before that.
 
-The difference sounds subtle. The experience gap is enormous. It is the difference between a product that answers and a product that anticipates.
+Proactive design starts one step earlier. The product already knows the time, the calendar, where you are and what you did yesterday. The question is whether the design uses any of it. I have sat in reviews where all of that data was on the table and the plan was still another menu item. Nobody had asked what the data was for.
+
+So every design review needs one plain question. What do we already know at this point, and what could it remove from the user&apos;s path. It sounds too simple. It still exposes most of the real chances for proactive design.
 
 ## What proactive actually means
 
-Proactive UX is not a feature you add. It is a question you start asking: given what we know about this user&apos;s context, goals, and patterns, what would be most useful right now, without them having to navigate to it.
+Proactive UX is not something you add. It is a question you keep asking: given what we know about this person right now, what would help them most, without making them go find it.
 
-The operative words are right now. The same piece of information that is noise at 2pm can be exactly what someone needs at 9am on a Tuesday. Timing is not packaging around the content. Timing is part of the content. Which changes the designer&apos;s question from &ldquo;what does the user want to do&rdquo; to &ldquo;what is the user about to need, and how small can we make the gap between the need arising and the need being met.&rdquo;
+The hard part is right now. The same piece of information can be noise at 2pm and exactly what someone needs at 9am on a Tuesday. So when something appears is part of the design, not a setting someone adds later. The design question moves from what the user wants to do, to what the user is about to need, and how short we can make the wait between the two.
 
-## Context-triggered surfacing
+## Use what the product already knows
 
-![The best suggestion is the one the user didn&apos;t have to ask for because it was already there.](/images/articles/proactive-ux/context-card.jpg)
+![A small card that appears before the user goes looking for it.](/images/articles/proactive-ux/context-card.jpg)
 
-The strongest pattern is surfacing content based on signals the system already has. A travel app that shows check-in two hours before the flight. A project tool that opens on yesterday&apos;s unfinished item. A document editor that loads the style guide when the new file is a marketing brief. In each case the interface used what it knew to delete a navigational step the user would have taken anyway.
+The strongest pattern is showing something because of a signal the system already has. A travel app that puts check-in on the home screen two hours before the flight. A project tool that opens on yesterday&apos;s unfinished task. A document editor that loads the style guide when the new file is a marketing brief. In each case the product removed a step the user was going to take anyway.
 
-The requirement hiding inside this pattern: the context signal has to actually predict intent, not just correlate with it loosely. A proactive surface that is wrong too often stops feeling helpful and starts feeling presumptuous, and users do not give it many chances. In my experience the calibration work matters more than the idea. Every team can name ten proactive features. Few can name the accuracy at which each one flips from useful to annoying.
+The iPhone has done a version of this since iOS 9. Put an address on a calendar event and choose the Time to Leave alert. The phone watches the traffic between you and the place, and if the road gets worse, the alert comes earlier. Nobody opens a maps app to check. The calendar already knew where you had to be, and it used that.
 
-## Anticipatory loading
+There is a condition hidden in this. The signal has to predict what the person wants. Showing up at the same time as the need is not enough. A suggestion that is wrong too often starts to feel pushy, and users do not give it many chances. Every team can name ten proactive ideas. Very few can say how often each one has to be right before it becomes annoying. That threshold is the actual design work.
 
-![Eliminating wait time is one thing. Eliminating the experience of waiting is more interesting.](/images/articles/proactive-ux/loading-stones.jpg)
+You find it with real numbers. Track how often people accept a proactive suggestion, how often they dismiss it, and how often they ignore it. That third number is the one teams forget, and it is usually the biggest. A suggestion nobody dismisses can still be one nobody uses. Then set a target, say a 70% acceptance rate, and test against it. The first target is a guess. It gives you a starting point, and the right threshold comes from what people actually do, not from what the team expects.
 
-The second pattern is invisible. Instead of surfacing content, the system prepares what comes next before the user asks. Checkout flows, onboarding sequences, review queues, anywhere the user reliably moves from A to B, the arrival at B can feel instant if the system started preparing B while the user finished A.
+## Get the next screen ready
 
-The condition is the same as before, just quieter. The prediction has to be reliable, and the failure has to be graceful. A system that aggressively pre-loaded the wrong next step creates more friction than one that loaded nothing at all.
+![Stones placed ahead of the next step.](/images/articles/proactive-ux/loading-stones.jpg)
+
+The second pattern is quieter. Nothing new appears on screen. The system prepares the next step while the user is still on this one. Checkout and onboarding are the obvious ones. Anywhere people reliably go from A to B, B can feel instant if the work on it started during A.
+
+Engineers do the loading. The design work is deciding what B is. Designers are the ones who know where people go next, from research and from watching them use the product. They also know what a wrong guess would cost.
+
+The rule is the same, just less visible. The guess has to be reliable, and a wrong guess has to cost nothing. A style guide loaded in the background that you never open costs you nothing. A checkout that picks the wrong saved card is different. You have to notice it, stop and fix it before you can pay. A system that prepares the wrong next step is slower than one that prepared nothing. Anticipation needs restraint as much as it needs data.
 
 ## Notifications, the pattern everyone gets wrong
 
-![The difference between a useful nudge and notification fatigue is precision. Most apps choose fatigue.](/images/articles/proactive-ux/alerts-bells.jpg)
+![A wall of bells, all ringing at once.](/images/articles/proactive-ux/alerts-bells.jpg)
 
-Notifications are proactive UX&apos;s most common implementation and its most damaged one. The concept is right. Tell users things before they come looking. The execution is almost universally wrong: high volume, low specificity, sent because the system can, not because the user benefits at that moment. The appearance of helpfulness running on the mechanics of interruption.
+Notifications are the most common form of proactive UX and the most damaged one. The idea is right. Tell people something before they come looking. The execution is mostly wrong. Too many of them, sent because the system can send them. Nobody asked whether this person needs this one now.
 
-In 2014, Martin Pielot, Karen Church, and Rodrigo de Oliveira at Telefonica Research logged every notification on the phones of 15 people for one week. The average was 63.5 notifications a day. In plain terms, the phone asked for attention about once every fifteen waking minutes. Nobody can judge 63 interruptions a day on their merits. So people stop judging them.
+In 2014, Martin Pielot, Karen Church and Rodrigo de Oliveira at Telefónica Research logged every notification on the phones of 15 people for one week. The average was 63.5 a day. In plain terms, the phone asked for attention about once every fifteen waking minutes. Nobody can judge 63 interruptions a day one by one. So people stop judging them and start ignoring all of them.
 
-A notification earns its interruption when it clears four bars. It is about something this user actually needs to know, triggered by real context rather than a generic timer. It arrives when it is actionable, not when the system generated it. It leads one tap to something specific, because an alert that makes the user go hunting for the relevant context has already failed. And it can be turned down precisely, this type less often, without nuking the whole category. Miss any of the four and the notification is spending trust, not building it.
+That second part matters as much as the first. A bad notification does not only waste its own moment. It teaches the user to ignore the good ones too.
 
-## The line between helpful and presumptuous
+A notification earns its interruption only when something real triggered it (a gate change, not a weekly timer) and it arrives when the user can act on it. One tap should land on the exact thing. An alert that sends people hunting has already failed. And people need a way to turn off this one type without losing the whole category, or they will turn off everything. Miss any of this and the notification spends trust it will not get back.
 
-Everyone understands this failure mode in the abstract. The system assumes wrong, and what was designed to feel helpful feels presumptuous instead.
+## Where helpful turns into pushy
 
-The most famous case shipped in Office 97. Clippy, the animated paperclip, watched you type and offered help before you asked. The people building it were not fools. The idea was proactive UX. But it interrupted on a thin guess, it broke your attention to deliver that guess, and it did not learn. You waved it away and it came back with the same offer the next time you typed &ldquo;Dear.&rdquo; Microsoft turned it off by default in Office XP and removed it in Office 2007.
+Everyone agrees on this failure in theory. The system guesses wrong, and the thing that was meant to help starts to intrude.
 
-In 1999, Eric Horvitz at Microsoft Research published a paper called Principles of Mixed-Initiative User Interfaces. It listed twelve factors for software that acts on its own. In plain terms, a system should weigh how sure it is about what you want against what it costs you when the guess is wrong. And a wrong guess should be cheap to wave away.
+The most famous case shipped in Office 97. Clippy, the animated paperclip, watched you type and offered help before you asked. The people building it were not fools. The idea was proactive UX, years before anyone called it that. But Clippy acted on a thin guess, it broke your focus to share that guess, and it never learned. You closed it and it came back with the same offer the next time you typed &ldquo;Dear.&rdquo; Microsoft turned it off by default in Office XP and removed it in Office 2007.
 
-That is the whole line. Three things keep a product on the right side of it.
+The ugly part is that Microsoft knew how to do it better. Before Office 97 shipped, Eric Horvitz and his team at Microsoft Research had built the Lumière project, which used probability to work out what a user was trying to do. The Office Assistant was based on that work. But the part that weighed how likely a guess was only ran when the user went to it with a question. The paperclip that popped up on its own did not have it. Horvitz later wrote: &ldquo;We had been concerned upon hearing this plan that this system would be distracting to users.&rdquo;
 
-Say why. &ldquo;Because your flight is in 2 hours&rdquo; is one clause, and it converts a spooky guess into a legible service. Users forgive a wrong suggestion with a visible reason far more easily than a right one with no reason at all.
+In 1999 he published a paper called Principles of Mixed-Initiative User Interfaces. It listed twelve factors for software that acts on its own. In plain terms, a system should weigh how sure it is about what you want against what a wrong guess costs you. And a wrong guess should be cheap to wave away. Clippy did not fail because the idea was wrong. It failed because the part that weighed the guess was left out.
 
-Make dismissal effortless. Every proactive surface needs a one-gesture way to say not this, not now. A user who cannot easily wave off a suggestion stops trusting all of them.
+There is a second way to get this wrong. The guess is right, and that is the problem. In 2012, Charles Duhigg reported in The New York Times Magazine how Target had learned to spot pregnant shoppers from what they bought. A father near Minneapolis complained to a store that Target was sending baby coupons to his teenage daughter. A few days later he apologized. She was pregnant. Target&apos;s answer was to mix the baby ads in with unrelated products, so the coupons looked random.
 
-Learn from the dismissal. A dismissed suggestion is data. Systems that adjust get more useful over time. Systems that ignore the correction get progressively more annoying, and the user can feel which kind they are holding within a week.
+Look at what Target fixed. It did not stop knowing. It hid what it knew. The user still feels it. They just cannot name it.
 
-![The best UX is the one the user doesn&apos;t notice. Not because it&apos;s invisible, but because it&apos;s already given them what they needed.](/images/articles/proactive-ux/conclusion-desk.jpg)
+So what keeps a product from feeling pushy or creepy. Three habits do most of the work.
 
-The aspiration is an interface that behaves like an excellent colleague. Not one who waits to be asked, and not one who interrupts constantly, but one who notices what you are about to need and has it ready. That is a high bar. It demands signal quality and restraint that most teams have not built yet.
+Say why. &ldquo;Because your flight is in 2 hours&rdquo; is one short clause, and it turns a strange guess into a suggestion the user can understand. A reason lets the user check the guess. A wrong suggestion with a reason feels like a small mistake. A right one with no reason feels like being watched.
 
-The reactive product answers the question. The proactive product makes the question unnecessary. Users cannot tell you the difference, but they never go back.
+Make it easy to say no. Every proactive surface needs one gesture for not this, not now. If users cannot wave off one suggestion easily, they stop trusting all of them.
+
+Learn from the no. A dismissed suggestion is data, so make sure the product records it. A one-tap &ldquo;Not relevant&rdquo; button works. So does basic tracking of when people dismiss or ignore a prompt. A system that learns from the no gets more useful every week. A system that ignores it gets more annoying every week, and users can tell which one they are holding very quickly.
+
+![A desk where everything needed is already in reach.](/images/articles/proactive-ux/conclusion-desk.jpg)
+
+Think of the best colleague you have worked with. They did not wait to be asked and they did not interrupt every ten minutes. They noticed what you were about to need and had it ready. Most products already have the data to do this.
+
+A product that only answers questions makes the user do all the remembering.
