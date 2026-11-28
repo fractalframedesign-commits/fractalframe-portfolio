@@ -186,7 +186,7 @@ packages/playground/
 - **Content stays in the site.** Experiments take their words, pictures and links as props. What `/playground` shows is listed in `apps/portfolio/src/lib/playground.ts`, because the pictures and project slugs belong to the site.
 - **Styling.** Tailwind classes and shadcn-style primitives from `src/ui/`, the same as the site. No stylesheets or hex colours.
 - **Colours are shared on purpose.** Experiments use the semantic tokens (`bg-card`, `text-muted-foreground`), so they follow the theme of whichever page shows them. No theme or `@theme` rules in the package.
-- **A new library** goes in `packages/playground/package.json`, not the portfolio's. If the site itself also uses it (the home hero uses `three`), it is listed in both.
+- **A new library** goes in `packages/playground/package.json`, not the portfolio's. If the site itself also uses it, it is listed in both.
 - The portfolio reads the package through `transpilePackages` in `next.config.ts` and an `@source` line in `(site)/globals.css`. Both are needed; without the second, Tailwind classes in the package have no styles.
 - After `npm install` or any package change, restart the dev server. A server left running across an update keeps reloading the page.
 

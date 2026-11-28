@@ -29,7 +29,6 @@
     "@radix-ui/react-toggle": "^1.1.14",
     "@radix-ui/react-toggle-group": "^1.1.15",
     "@radix-ui/react-tooltip": "^1.2.8",
-    "@react-three/fiber": "^9.8.2",
     "@shikijs/rehype": "^3.21.0",
     "@styleglide/kit-view-provider": "^0.0.8",
     "class-variance-authority": "^0.7.1",
@@ -54,7 +53,6 @@
     "recharts": "^3.10.1",
     "shiki": "^3.21.0",
     "tailwind-merge": "^3.4.0",
-    "three": "^0.187.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {
@@ -69,7 +67,6 @@
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
