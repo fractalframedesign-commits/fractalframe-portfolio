@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { motion, useScroll, useTransform } from 'motion/react';
-import Image from 'next/image';
-import Link from 'next/link';
-import type { ReactNode } from 'react';
-import { useRef } from 'react';
+import { motion, useScroll, useTransform } from "motion/react";
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { useRef } from "react";
 
 import {
   DribbbleIcon,
   LinkedInIcon,
   MediumIcon,
-} from '@/components/icons/social';
-import { LocalTime } from '@/components/local-time';
-import { Button } from '@/components/ui/button';
-import { PROFILE_LINKS } from '@/lib/constants';
+} from "@/components/icons/social";
+import { LocalTime } from "@/components/local-time";
+import { Button } from "@/components/ui/button";
+import { PROFILE_LINKS } from "@/lib/constants";
 
 const containerVariants = {
   hidden: {},
@@ -90,29 +90,29 @@ const Intro = () => (
     variants={itemVariants}
   >
     <p>
-      I lead product design at <Key>Rakuten</Key>. I work across{' '}
+      I lead product design at <Key>Rakuten</Key>. I work across{" "}
       <Key>strategy</Key>, <Key>interaction</Key>, <Key>design systems</Key>,
       and <Key>frontend</Key>, because good products need all four to agree.
     </p>
     <p>
       Before Rakuten I was at <Key>Reliance Jio</Key>, where design had to work
-      for hundreds of millions of people. That gave me{' '}
+      for hundreds of millions of people. That gave me{" "}
       <Link
         href="/about#principles"
         className="link-underline text-success-text"
       >
-        5 guiding principles
-      </Link>{' '}
+        guiding principles
+      </Link>{" "}
       that I use as my north star.
     </p>
     <p>
-      I write about what I learn in{' '}
+      I share my learnings and experiences in{" "}
       <Link href="/articles" className="link-underline text-success-text">
         Stories
-      </Link>
-      , and share my work in{' '}
-      <Link href="/projects" className="link-underline text-success-text">
-        Projects
+      </Link>{" "}
+      and{" "}
+      <Link href="/playground" className="link-underline text-success-text">
+        experiments
       </Link>
       .
     </p>
@@ -123,7 +123,7 @@ const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start start', 'end start'],
+    offset: ["start start", "end start"],
   });
 
   const y = useTransform(scrollYProgress, [0, 1], [0, -40]);
