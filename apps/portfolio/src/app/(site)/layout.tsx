@@ -41,7 +41,7 @@ const caveat = Caveat({
 
 const siteTitle = 'Kiran Pingle';
 const siteDescription =
-  'Portfolio of Kiran Pingle — Product Designer and Design Engineer with 20 years of experience building products that are as clear to use as they are to look at.';
+  'Portfolio of Kiran Pingle — Product Design Director and Design Engineer with 18+ years of experience building products that are as clear to use as they are to look at.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -56,6 +56,7 @@ export const metadata: Metadata = {
     'TypeScript',
     'TailwindCSS',
     'Portfolio',
+    'Product Design Director',
     'Product Designer',
     'Design Engineer',
     'Web Development',

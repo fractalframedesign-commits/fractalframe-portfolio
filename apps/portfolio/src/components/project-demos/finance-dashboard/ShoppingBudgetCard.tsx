@@ -12,7 +12,7 @@ type ShoppingBudgetCardProps = {
 
 export function ShoppingBudgetCard({
   remainPercent = 64,
-  remainAmount = 'AED 5,089.49',
+  remainAmount = '¥203,580',
 }: ShoppingBudgetCardProps) {
   const radius = 46
   const circumference = Math.PI * radius
@@ -60,8 +60,11 @@ export function ShoppingBudgetCard({
       </div>
 
       <p className="self-start text-xl font-semibold">
+        {/* Any decimals are muted; yen has none */}
         {remainAmount.split('.')[0]}
-        <span className="text-muted-foreground">.{remainAmount.split('.')[1]}</span>
+        {remainAmount.includes('.') && (
+          <span className="text-muted-foreground">.{remainAmount.split('.')[1]}</span>
+        )}
       </p>
     </Tile>
   )

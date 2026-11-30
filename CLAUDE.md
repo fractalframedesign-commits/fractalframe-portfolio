@@ -164,7 +164,7 @@ To add a showcase project:
 4. Register the project in `src/lib/showcase.ts`. For a project with many components, set `layout: 'sections'` and build the page as a `ComponentGallery` (see `fintech-components`) or from `ComponentSection` bands.
 5. Add the portfolio card as `content/projects/<slug>.mdx` (a project detail, not showcase) with `category: upcoming`, `liveUrl: /showcase/<slug>` and `sourceUrl: /showcase/<slug>/docs`.
 
-Status: all four projects (`fintech-components`, `finance-dashboard`, `smart-home-dashboard`, `rakuten-link`) follow these rules. The one remaining literal set is Rakuten's brand-colour swatches on its project detail page, which document the real brand hex values on purpose.
+Status: all four demo folders (`fintech-components`, `finance-dashboard`, `smart-home-dashboard`, `rakuten-link`) follow these rules. `rakuten-link` and `finance-dashboard` have no showcase route: their demos are embedded only in their project detail pages. The one remaining literal set is Rakuten's brand-colour swatches on its project detail page, which document the real brand hex values on purpose.
 
 A `[data-preview]` scope covers only the demo, never the page chrome around it (headings and captions use the showcase's own tokens). A project's `[data-project]` can appear twice on a page (layout wrapper and `ShowcaseShell`); the inner one wins, so test brand changes on the element closest to the demo.
 

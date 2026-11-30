@@ -10,7 +10,7 @@ type BudgetUsedCardProps = {
 }
 
 export function BudgetUsedCard({
-  savedToday = 'AED 1,470',
+  savedToday = '¥58,800',
   usedPercent = 64,
 }: BudgetUsedCardProps) {
   return (

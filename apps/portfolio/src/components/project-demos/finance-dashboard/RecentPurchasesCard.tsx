@@ -8,12 +8,12 @@ type RecentPurchasesCardProps = {
 }
 
 const defaultPurchases: Purchase[] = [
-  { name: 'Dior', amount: 'AED 17,800.00', tone: 'bg-black text-foreground', initial: 'D' },
-  { name: 'Starbucks', amount: 'AED 17.00', tone: 'bg-[#00704A] text-foreground', initial: 'S' },
+  { name: 'Dior', amount: '¥712,000', tone: 'bg-black text-white', initial: 'D' },
+  { name: 'Starbucks', amount: '¥680', tone: 'bg-[#00704A] text-white', initial: 'S' },
 ]
 
 export function RecentPurchasesCard({
-  total = 'AED 21,380',
+  total = '¥855,200',
   purchases = defaultPurchases,
 }: RecentPurchasesCardProps) {
   return (

@@ -38,6 +38,7 @@ import { LinkMobileApp } from '@/components/project-demos/rakuten-link/LinkMobil
 import { cn } from '@/lib/utils';
 
 import RakutenLinkProcess from './rakuten-link-process';
+import ScreenshotSlot from './screenshot-slot';
 
 // Rakuten Mobile foundation colours
 const SWATCHES = [
@@ -135,15 +136,12 @@ const Meta = ({
 const ChatStates = () => (
   <div className="flex w-full flex-col gap-2 p-5">
     <Bubble mine={false}>
-      <span className="text-primary block text-xs font-semibold">
-        Maya Rao
-      </span>
+      <span className="text-primary block text-xs font-semibold">Maya Rao</span>
       Are you coming tonight too?
     </Bubble>
     <Bubble>👋 Hi Aiko</Bubble>
     <Meta>
-      Seen{' '}
-      <CheckCheck aria-hidden="true" className="text-chart-4 size-4" />{' '}
+      Seen <CheckCheck aria-hidden="true" className="text-chart-4 size-4" />{' '}
       10:38 AM
     </Meta>
     <Bubble>
@@ -162,7 +160,9 @@ const ChatStates = () => (
     <Meta tone="text-primary">
       Retry <RotateCw aria-hidden="true" className="size-3" />
     </Meta>
-    <Bubble className="text-muted-foreground italic">You deleted this message</Bubble>
+    <Bubble className="text-muted-foreground italic">
+      You deleted this message
+    </Bubble>
     <Bubble>
       <span className="text-muted-foreground block text-xs">Forwarded</span>
       Meet at the east exit.
@@ -224,122 +224,119 @@ const Specimen = ({
   </li>
 );
 
-/** Rakuten Link's page body: What I did, Try it, then the shared components */
-export default function RakutenLinkStory({
-  role,
-  highlights,
-}: {
-  role: string;
-  highlights: string[];
-}) {
+/** The case study's words, in reading order. Slots name the screenshots still to add. */
+const STORY = {
+  situation: {
+    title: 'The situation',
+    body: 'Rakuten Link started from nothing: no app and no design system. It had to cover calls and messages on iPhone, Android, Windows and Mac. Several teams built different parts at the same time, so without a shared foundation it would have felt like several products stitched together.',
+    slot: {
+      label: 'module map',
+      hint: 'Calling, messaging and contacts, and which team owned each. A simple redrawn diagram is fine.',
+    },
+  },
+  decisions: {
+    title: 'What I decided, and why',
+    simple: {
+      title: 'Keep messaging as simple as possible',
+      body: 'Most people using Link are everyday Rakuten Mobile customers in Japan, not tech enthusiasts. Every extra option in a chat screen is one more thing to misread. I kept messaging to what people actually use, and treated accessibility as a requirement from day one: readable text, clear contrast and large tap areas.',
+      slot: {
+        label: 'before and after',
+        hint: 'An early, busier chat screen next to the shipped one, so the cut is visible. Redrawn is fine.',
+      },
+    },
+    system: {
+      title: 'One design system, so many teams ship one product',
+      body: 'Different teams owned different modules. Left alone, each would solve the same problem its own way. I built one component system for calling and messaging, used by both the phone and the desktop app. Teams stopped redrawing buttons and lists, and Link felt like one product wherever you were in it.',
+      slot: {
+        label: 'component library',
+        hint: 'Your Figma library page, cropped to buttons, list rows and call controls.',
+      },
+    },
+  },
+  outcome: {
+    title: 'What happened',
+    body: 'People picked it up quickly. Calling and messaging needed no explanation, and that kept adoption strong after launch.',
+    slot: {
+      label: 'proof of launch',
+      hint: 'The App Store or Google Play listing, a rating, or the launch announcement.',
+    },
+  },
+};
+
+/** Rakuten Link's page body: situation, decisions with their evidence, the demo, then the outcome */
+export default function RakutenLinkStory() {
   const aiko = contactById('aiko');
   const aikoDays =
     CONVERSATIONS.find((c) => c.contactId === 'aiko')?.days.slice(-1) ?? [];
 
   return (
     <div className="space-y-24 pb-24">
-      <section aria-labelledby="what-i-did" className="container">
-        <div className="mx-auto max-w-2xl space-y-5">
-          <h2 id="what-i-did" className="text-2xl">
-            What I did
-          </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            {role}
-          </p>
-          <ul className="text-muted-foreground list-disc space-y-2 ps-5 text-lg leading-relaxed">
-            {highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
+      {/* Text keeps the narrow reading column; every picture uses the one wide width */}
+      <section aria-labelledby="situation" className="space-y-8">
+        <div className="container">
+          <div className="mx-auto max-w-2xl space-y-5">
+            <h2 id="situation" className="text-2xl">
+              {STORY.situation.title}
+            </h2>
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              {STORY.situation.body}
+            </p>
+          </div>
+        </div>
+        <div className="bigger-container">
+          <ScreenshotSlot {...STORY.situation.slot} />
         </div>
       </section>
 
       <RakutenLinkProcess />
 
-      <section aria-labelledby="try-it" className="space-y-8">
+      <section aria-labelledby="decisions" className="space-y-8">
         <div className="container">
-          <div className="mx-auto max-w-2xl space-y-2">
-            <h2 id="try-it" className="text-2xl">
-              Try it
+          <div className="mx-auto max-w-2xl space-y-8">
+            <h2 id="decisions" className="text-2xl">
+              {STORY.decisions.title}
             </h2>
-            <p className="text-muted-foreground">
-              Call someone, send a message or record a voice note. The contacts
-              are made up and nothing is really sent.
-            </p>
-          </div>
-        </div>
-        <div
-          data-project="rakuten-link"
-          data-preview="rakuten-link"
-          className={cn(linkFonts, 'bigger-container space-y-10')}
-        >
-          <div className="bg-background rounded-3xl p-6 md:p-10">
-            <LinkMobileApp />
-          </div>
-          <div className="bg-background rounded-3xl p-4 md:p-8">
-            <LinkDesktopApp />
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="screens" className="space-y-8">
-        <div className="container">
-          <div className="mx-auto max-w-2xl space-y-2">
-            <h2 id="screens" className="text-2xl">
-              Screens
-            </h2>
-            <p className="text-muted-foreground">
-              The phone screens people use most, at a glance.
-            </p>
-          </div>
-        </div>
-        <ul
-          data-project="rakuten-link"
-          data-preview="rakuten-link"
-          className={cn(
-            linkFonts,
-            'bigger-container grid grid-cols-1 gap-4 md:grid-cols-6',
-          )}
-        >
-          <Specimen
-            title="Call screen"
-            note="Calling via Rakuten Link, then a timer"
-            className="h-170 md:col-span-2"
-          >
-            <PhoneScale>
-              <CallScreen
-                name="Farah Khan"
-                phone="070-1234-5606"
-                onEnd={noop}
-              />
-            </PhoneScale>
-          </Specimen>
-          <Specimen
-            title="Keypad"
-            note="Round keys and one big call button"
-            className="h-170 md:col-span-2"
-          >
-            <PhoneScale>
-              <Dialer onCall={noop} onClose={noop} />
-            </PhoneScale>
-          </Specimen>
-          <Specimen
-            title="Conversation list"
-            note="Last message, time and unread count"
-            className="h-170 md:col-span-2"
-          >
-            <div className="bg-card w-full overflow-hidden">
-              <ConversationList conversations={CONVERSATIONS} onOpen={noop} />
+            <div className="space-y-4">
+              <h3 className="text-xl">{STORY.decisions.simple.title}</h3>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                {STORY.decisions.simple.body}
+              </p>
             </div>
-          </Specimen>
-          <Specimen
-            title="Chat thread"
-            note="Days, Seen receipts, voice and the composer"
-            className="h-96 md:col-span-6"
+          </div>
+        </div>
+
+        {/* The shipped chat beside the busier early version it replaced */}
+        <div className="bigger-container grid gap-4 md:grid-cols-2">
+          <ul
+            data-project="rakuten-link"
+            data-preview="rakuten-link"
+            className={cn(linkFonts, 'grid')}
           >
-            <ChatThread contact={aiko} days={aikoDays} />
-          </Specimen>
-        </ul>
+            <Specimen
+              title="Chat thread"
+              note="Days, Seen receipts, voice and the composer, nothing more"
+              className="h-96"
+            >
+              <ChatThread contact={aiko} days={aikoDays} />
+            </Specimen>
+          </ul>
+          <ScreenshotSlot
+            {...STORY.decisions.simple.slot}
+            className="aspect-auto h-96"
+          />
+        </div>
+
+        <div className="container pt-8">
+          <div className="mx-auto max-w-2xl space-y-4">
+            <h3 className="text-xl">{STORY.decisions.system.title}</h3>
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              {STORY.decisions.system.body}
+            </p>
+          </div>
+        </div>
+        <div className="bigger-container">
+          <ScreenshotSlot {...STORY.decisions.system.slot} />
+        </div>
       </section>
 
       <section aria-labelledby="design-system" className="space-y-8">
@@ -458,6 +455,101 @@ export default function RakutenLinkStory({
             <Dialogs />
           </Specimen>
         </ul>
+      </section>
+
+      <section aria-labelledby="try-it" className="space-y-8">
+        <div className="container">
+          <div className="mx-auto max-w-2xl space-y-2">
+            <h2 id="try-it" className="text-2xl">
+              Try it
+            </h2>
+            <p className="text-muted-foreground">
+              Call someone, send a message or record a voice note. The contacts
+              are made up and nothing is really sent.
+            </p>
+          </div>
+        </div>
+        <div
+          data-project="rakuten-link"
+          data-preview="rakuten-link"
+          className={cn(linkFonts, 'bigger-container space-y-10')}
+        >
+          <div className="bg-background rounded-3xl p-6 md:p-10">
+            <LinkMobileApp />
+          </div>
+          <div className="bg-background rounded-3xl p-4 md:p-8">
+            <LinkDesktopApp />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="screens" className="space-y-8">
+        <div className="container">
+          <div className="mx-auto max-w-2xl space-y-2">
+            <h2 id="screens" className="text-2xl">
+              Screens
+            </h2>
+            <p className="text-muted-foreground">
+              The phone screens people use most, at a glance.
+            </p>
+          </div>
+        </div>
+        <ul
+          data-project="rakuten-link"
+          data-preview="rakuten-link"
+          className={cn(
+            linkFonts,
+            'bigger-container grid grid-cols-1 gap-4 md:grid-cols-6',
+          )}
+        >
+          <Specimen
+            title="Call screen"
+            note="Calling via Rakuten Link, then a timer"
+            className="h-170 md:col-span-2"
+          >
+            <PhoneScale>
+              <CallScreen
+                name="Farah Khan"
+                phone="070-1234-5606"
+                onEnd={noop}
+              />
+            </PhoneScale>
+          </Specimen>
+          <Specimen
+            title="Keypad"
+            note="Round keys and one big call button"
+            className="h-170 md:col-span-2"
+          >
+            <PhoneScale>
+              <Dialer onCall={noop} onClose={noop} />
+            </PhoneScale>
+          </Specimen>
+          <Specimen
+            title="Conversation list"
+            note="Last message, time and unread count"
+            className="h-170 md:col-span-2"
+          >
+            <div className="bg-card w-full overflow-hidden">
+              <ConversationList conversations={CONVERSATIONS} onOpen={noop} />
+            </div>
+          </Specimen>
+        </ul>
+      </section>
+
+      <section aria-labelledby="what-happened" className="space-y-8">
+        <div className="container">
+          <div className="mx-auto max-w-2xl space-y-5">
+            <h2 id="what-happened" className="text-2xl">
+              {STORY.outcome.title}
+            </h2>
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              {STORY.outcome.body}
+            </p>
+          </div>
+        </div>
+        <div className="bigger-container">
+          <ScreenshotSlot {...STORY.outcome.slot} />
+        </div>
       </section>
     </div>
   );

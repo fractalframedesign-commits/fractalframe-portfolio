@@ -5,11 +5,11 @@ import Link from 'next/link';
 import { SelectedWorkHeader } from '@/components/selected-work-header';
 import { getProductLevels } from '@/lib/access/cached-levels';
 import { visibleProjects } from '@/lib/access/visible';
-import { getAllProjects } from '@/lib/projects';
+import { getPublishedProjects } from '@/lib/projects';
 import { cn } from '@/lib/utils';
 
 const SelectedWork = async () => {
-  const allProjects = await getAllProjects();
+  const allProjects = await getPublishedProjects();
 
   const levels = await getProductLevels();
   // Filter before slicing so hidden projects never take a slot

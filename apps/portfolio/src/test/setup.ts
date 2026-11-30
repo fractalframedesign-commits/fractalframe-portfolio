@@ -46,3 +46,18 @@ if (
     disconnect() {}
   } as unknown as typeof ResizeObserver;
 }
+
+// The Stageshow scenes check prefers-reduced-motion with matchMedia, which jsdom lacks
+if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
+  window.matchMedia = (query: string) =>
+    ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener() {},
+      removeListener() {},
+      addEventListener() {},
+      removeEventListener() {},
+      dispatchEvent: () => false,
+    }) as MediaQueryList;
+}

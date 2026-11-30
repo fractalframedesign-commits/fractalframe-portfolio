@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next';
 import { getProductLevels } from '@/lib/access/cached-levels';
 import { resolveLevel } from '@/lib/access/levels';
 import { getAllArticles } from '@/lib/articles';
-import { getAllProjects } from '@/lib/projects';
+import { getPublishedProjects } from '@/lib/projects';
 import { showcaseProjects } from '@/lib/showcase';
 import { getSiteUrl } from '@/lib/site';
 
@@ -11,12 +11,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
   const [articles, projects, levels] = await Promise.all([
     getAllArticles(),
-    getAllProjects(),
+    getPublishedProjects(),
     getProductLevels(),
   ]);
   const isPublic = (slug: string) => resolveLevel(slug, levels) === 'public';
 
-  const staticRoutes = ['', '/about', '/articles', '/projects', '/playground', '/showcase'];
+  const staticRoutes = [
+    '',
+    '/about',
+    '/articles',
+    '/projects',
+    '/playground',
+    '/showcase',
+  ];
 
   return [
     ...staticRoutes.map((route) => ({ url: `${baseUrl}${route}` })),

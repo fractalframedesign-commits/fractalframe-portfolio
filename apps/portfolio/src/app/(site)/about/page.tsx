@@ -7,7 +7,7 @@ import { StackGrid } from '@/components/stack-grid';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Product Designer and Design Engineer with 20 years of experience building products that are as clear to use as they are to look at.',
+    'Product Design Director and Design Engineer with 18+ years of experience building products that are as clear to use as they are to look at.',
 };
 
 const MY_STACK = [

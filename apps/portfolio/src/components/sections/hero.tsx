@@ -77,7 +77,7 @@ const NameRow = () => (
     <div>
       <h1 className="text-xl leading-snug">Kiran Pingle</h1>
       <p className="text-muted-foreground text-sm leading-snug">
-        Product Designer
+        Product Design Director
       </p>
       <LocalTime />
     </div>

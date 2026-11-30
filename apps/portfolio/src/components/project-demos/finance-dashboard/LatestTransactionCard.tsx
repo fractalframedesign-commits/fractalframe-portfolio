@@ -11,7 +11,7 @@ type LatestTransactionCardProps = {
 
 export function LatestTransactionCard({
   merchant = '88 TERRACE',
-  amount = 'AED 562.40',
+  amount = '¥22,500',
   date = '12 DEC 2023, 9:00 AM',
   extraPeople = 1,
 }: LatestTransactionCardProps) {

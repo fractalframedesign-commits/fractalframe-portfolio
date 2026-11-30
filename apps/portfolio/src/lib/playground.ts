@@ -25,7 +25,8 @@ export const PLAYGROUND_AUDIENCES: AudienceCard[] = [
     number: '02',
     label: 'FOR STUDIOS',
     title: 'Studios.',
-    description: 'Show what makes your practice different with a portfolio as thoughtful as your projects.',
+    description:
+      'Show what makes your practice different with a portfolio as thoughtful as your projects.',
     detail: '',
     cta: 'Get Started',
     image: '/images/home/hero-previews/sonic.webp',
@@ -37,7 +38,8 @@ export const PLAYGROUND_AUDIENCES: AudienceCard[] = [
     number: '03',
     label: 'FOR BUSINESSES',
     title: 'Businesses.',
-    description: 'Build a confident digital home for your next big idea, from first impression to launch.',
+    description:
+      'Build a confident digital home for your next big idea, from first impression to launch.',
     detail: '',
     cta: 'Create Your Site',
     image: '/images/home/hero-previews/fintech.webp',
@@ -59,10 +61,6 @@ export const PLAYGROUND_TUNNEL_ITEMS = [
     image: '/images/projects/finance-dashboard/cover.png',
   },
   { title: 'Sonic', image: '/images/home/hero-previews/sonic.webp' },
-  {
-    title: 'Smart home dashboard',
-    image: '/images/projects/smart-home-dashboard/cover.png',
-  },
   { title: 'Stellar', image: '/images/home/hero-previews/stellar.webp' },
   { title: 'Rakuten Link', image: '/images/projects/rakuten-link/cover.png' },
   { title: 'Streamline', image: '/images/home/hero-previews/streamline.webp' },
@@ -73,7 +71,6 @@ export const PLAYGROUND_TUNNEL_ITEMS = [
 export const PLAYGROUND_CAROUSEL_SLUGS = [
   'fintech-components',
   'finance-dashboard',
-  'smart-home-dashboard',
   'rakuten-link',
 ] as const;
 
@@ -153,12 +150,12 @@ export const PLAYGROUND_PROCESS = [
     description:
       'I take the design into code myself, so motion, edge cases and accessibility survive all the way to production.',
     image: {
-      src: '/images/projects/smart-home-dashboard/cover.png',
-      alt: 'Smart home dashboard controls',
+      src: '/images/projects/finance-dashboard/cover.png',
+      alt: 'Finance dashboard cards',
     },
     link: {
       label: 'Try the dashboard',
-      href: '/showcase/smart-home-dashboard',
+      href: '/projects/finance-dashboard#try-it',
     },
   },
   {

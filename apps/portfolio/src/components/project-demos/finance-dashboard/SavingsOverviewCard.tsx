@@ -25,8 +25,8 @@ const defaultDays: DayValue[] = [
 ]
 
 export function SavingsOverviewCard({
-  monthlySave = 'AED 15,900',
-  monthlySpending = 'AED 12,489',
+  monthlySave = '¥636,000',
+  monthlySpending = '¥499,560',
   days = defaultDays,
 }: SavingsOverviewCardProps) {
   const [activeDay, setActiveDay] = useState<string | null>(null)

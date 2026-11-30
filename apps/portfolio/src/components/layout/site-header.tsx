@@ -103,7 +103,7 @@ export function SiteHeader({
               Kiran Pingle
             </span>
             <span className="text-muted-foreground text-sm leading-tight">
-              Product Designer
+              Product Design Director
             </span>
           </span>
         </Link>

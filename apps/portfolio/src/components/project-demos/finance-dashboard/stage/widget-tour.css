@@ -1,0 +1,100 @@
+/* A camera tour of the real cards. Scoped to .wt; the cards bring their own
+   finance tokens from [data-preview='finance']. */
+
+.wt-stage {
+  /* One camera curve for every move: a clean start, a long, soft landing */
+  --wt-camera: cubic-bezier(0.45, 0, 0.1, 1);
+  --wt-move: 2200ms;
+}
+
+.wt-stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 900 / 500;
+  background: var(--background);
+}
+
+/* The bento at its real size; the camera moves the whole world */
+.wt-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 16px;
+  width: 1104px; /* four 264px columns and three 16px gaps */
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: transform var(--wt-move) var(--wt-camera);
+}
+
+/* Masonry: every gap is 16px; cards keep their natural height */
+.wt-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.wt-cols {
+  flex: 1;
+  display: flex;
+  gap: 16px;
+}
+.wt-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.wt-card {
+  display: flex;
+}
+.wt-card > * {
+  flex: 1;
+  min-width: 0;
+}
+/* Only the last card of a column takes the last few pixels, for one straight bottom edge */
+.wt-col > .wt-card:last-child {
+  flex-grow: 1;
+}
+
+/* The cursor: glides between controls, presses with a small dip */
+.wt-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  margin: -3px 0 0 -4px; /* the arrow's tip, not its box, sits on the point */
+  color: var(--foreground);
+  filter: drop-shadow(0 1px 2px color-mix(in oklab, var(--background) 80%, transparent));
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 600ms var(--wt-camera),
+    opacity 250ms ease-out;
+}
+.wt-cursor[data-on] {
+  opacity: 1;
+}
+.wt-cursor > svg {
+  transition: scale 120ms ease-out;
+}
+.wt-cursor[data-press] > svg {
+  scale: 0.85;
+}
+
+/* Depth of field: the focus pull starts a beat after the camera and lands
+   with it. Out-of-focus cards also drop a touch of light, as a lens does. */
+.wt-card {
+  filter: blur(var(--wt-blur, 0px)) brightness(calc(1 - var(--wt-blur, 0px) / 40px));
+  transition: filter 1500ms var(--wt-camera) 450ms;
+  will-change: filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-world,
+  .wt-card {
+    transition: none;
+  }
+}

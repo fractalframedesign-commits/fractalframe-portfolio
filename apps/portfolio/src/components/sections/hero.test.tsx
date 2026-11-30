@@ -23,7 +23,7 @@ describe("Hero", () => {
     // The name sits right beside the photo, so the photo is decorative
     const photo = document.querySelector('img[src*="Kiran-Pingle"]');
     expect(photo?.getAttribute("alt")).toBe("");
-    expect(screen.getByText("Product Designer")).toBeTruthy();
+    expect(screen.getByText("Product Design Director")).toBeTruthy();
   });
 
   it("shows the three intro paragraphs", () => {

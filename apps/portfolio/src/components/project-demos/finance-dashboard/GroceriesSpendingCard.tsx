@@ -13,7 +13,7 @@ type GroceriesSpendingCardProps = {
 const defaultBars = [30, 45, 55, 65, 78, 100]
 
 export function GroceriesSpendingCard({
-  total = 'AED 764.00',
+  total = '¥30,560',
   bars = defaultBars,
 }: GroceriesSpendingCardProps) {
   return (

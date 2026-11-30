@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest';
 
 import { HIGHLIGHT_PROJECT_SLUGS } from './constants';
-import { getProjectsBySlugs } from './projects';
+import {
+  getAllProjects,
+  getProjectsBySlugs,
+  getPublishedProjects,
+} from './projects';
 
 describe('getProjectsBySlugs', () => {
   it('returns projects in the order asked', async () => {
     const projects = await getProjectsBySlugs(HIGHLIGHT_PROJECT_SLUGS);
 
     expect(projects.map((project) => project.name)).toEqual([
-      'Fintech Components',
+      'Rakuten Link',
       'Finance Dashboard',
-      'Smart Home Dashboard',
     ]);
   });
 
@@ -29,7 +32,8 @@ describe('getProjectsBySlugs', () => {
     expect(link.id).toBe('1');
     // The card opens the story page; View live opens the full demo
     expect(link.href).toBe('/projects/rakuten-link');
-    expect(link.liveUrl).toBe('/showcase/rakuten-link');
+    // its demo lives inside the case study now, not in a separate showcase window
+    expect(link.liveUrl).toBeUndefined();
   });
 
   it('uses clear placeholders for the template-derived projects', async () => {
@@ -68,5 +72,16 @@ describe('getProjectsBySlugs', () => {
           project.images[0].placeholder,
       ),
     ).toBe(true);
+  });
+});
+
+describe('getPublishedProjects', () => {
+  it('leaves out drafts but keeps the real projects', async () => {
+    const all = await getAllProjects();
+    const published = await getPublishedProjects();
+
+    expect(all.some((project) => project.draft)).toBe(true);
+    expect(published.some((project) => project.draft)).toBe(false);
+    expect(published.map((project) => project.slug)).toContain('rakuten-link');
   });
 });

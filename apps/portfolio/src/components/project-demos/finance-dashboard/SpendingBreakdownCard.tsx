@@ -21,7 +21,7 @@ const defaultSegments: Segment[] = [
 ]
 
 export function SpendingBreakdownCard({
-  available = 'AED 5,089.49',
+  available = '¥203,580',
   availablePercent = 46,
   segments = defaultSegments,
 }: SpendingBreakdownCardProps) {

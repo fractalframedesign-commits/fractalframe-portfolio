@@ -18,9 +18,9 @@ type EarningsRingCardProps = {
 }
 
 export function EarningsRingCard({
-  earning = 'AED 7,855.10',
-  monthly = 'AED 2,400',
-  yearly = 'AED 14,589',
+  earning = '¥314,200',
+  monthly = '¥96,000',
+  yearly = '¥583,560',
   monthlyPercent = 67,
   yearlyPercent = 54,
 }: EarningsRingCardProps) {

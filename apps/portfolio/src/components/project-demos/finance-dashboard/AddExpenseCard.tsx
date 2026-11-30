@@ -42,10 +42,10 @@ export function AddExpenseCard({ onAddExpense }: AddExpenseCardProps) {
           >
             <input
               autoFocus
-              inputMode="decimal"
+              inputMode="numeric"
               value={amount}
               onChange={(event) => setAmount(event.target.value)}
-              placeholder="AED 0.00"
+              placeholder="¥0"
               className="w-full rounded-xl border border-border bg-foreground/5 px-3 py-2 text-center text-sm outline-none focus:border-primary"
             />
             <div className="flex gap-2">

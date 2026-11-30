@@ -11,12 +11,13 @@
   --accent-2: var(--brand-success);
 }
 
-/* Standard shadcn token names for the dashboard. It is always dark. */
+/* Standard shadcn token names for the dashboard. Light by default,
+   dark when the page around it is dark. */
 [data-preview='finance'] {
-  --background: #0a0a0a;
-  --foreground: #f5f5f5;
+  --background: #f4f4f5;
+  --foreground: #0a0a0a;
 
-  --card: #17171a;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
 
   --popover: var(--card);
@@ -25,13 +26,13 @@
   --primary: var(--brand-primary);
   --primary-foreground: #ffffff;
 
-  --secondary: #262629;
+  --secondary: #ececef;
   --secondary-foreground: var(--foreground);
 
   --muted: color-mix(in oklab, var(--foreground) 5%, transparent);
-  --muted-foreground: #8a8a8f;
+  --muted-foreground: #6b6b70;
 
-  --accent: oklch(from var(--primary) 0.3 0.09 h);
+  --accent: oklch(from var(--primary) 0.94 0.03 h);
   --accent-foreground: var(--foreground);
 
   --destructive: var(--brand-destructive);
@@ -40,11 +41,23 @@
   --success: var(--brand-success);
   --success-foreground: #0a0a0a;
 
-  --border: #262629;
+  --border: #e4e4e7;
   --input: var(--border);
   --ring: oklch(from var(--primary) l c h / 45%);
 
   --chart-1: var(--primary);
   --chart-2: var(--success);
   --chart-3: var(--destructive);
+}
+
+[data-preview='finance'].dark,
+.dark [data-preview='finance'],
+.drawing-dark [data-preview='finance'] {
+  --background: #0a0a0a;
+  --foreground: #f5f5f5;
+  --card: #17171a;
+  --secondary: #262629;
+  --muted-foreground: #8a8a8f;
+  --accent: oklch(from var(--primary) 0.3 0.09 h);
+  --border: #262629;
 }
