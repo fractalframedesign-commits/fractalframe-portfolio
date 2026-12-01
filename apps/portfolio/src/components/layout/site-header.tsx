@@ -34,10 +34,15 @@ function NavLink({ link, isActive }: NavLinkProps) {
   return (
     <Button
       asChild
-      variant={isActive ? 'secondary' : 'ghost'}
+      variant="ghost"
       size="sm"
-      // 40px tall and pill-shaped, matching the buttons on the right of the bar
-      className="group h-10 rounded-full px-3 sm:px-4"
+      // 40px tall and pill-shaped, matching the buttons on the right of the bar.
+      // The current page wears the accent's selection colours.
+      className={cn(
+        'group h-10 rounded-full px-3 sm:px-4',
+        isActive &&
+          'bg-select-soft text-select-text hover:bg-select-soft hover:text-select-text dark:ring-1 dark:ring-foreground/15',
+      )}
     >
       <Link
         href={link.href}

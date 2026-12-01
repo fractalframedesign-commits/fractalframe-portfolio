@@ -13,6 +13,7 @@ import { NavigationProvider } from '@/components/providers/navigation-provider';
 import { StyleGlideProvider } from '@/components/providers/styleglide-provider';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { APPEARANCE_SCRIPT } from '@/lib/appearance';
 import { getSiteUrl } from '@/lib/site';
 
 const sourceSerif4 = Source_Serif_4({
@@ -123,6 +124,10 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Applies the saved Appearance choices before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: APPEARANCE_SCRIPT }} />
+      </head>
       <body
         suppressHydrationWarning
         className={`flex min-h-screen flex-col antialiased overflow-x-hidden ${inter.variable} ${sourceSerif4.variable} ${caveat.variable}`}

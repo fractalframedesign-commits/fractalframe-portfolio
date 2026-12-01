@@ -91,7 +91,7 @@ const About = () => {
               className="space-y-3"
               variants={riseVariants}
             >
-              <p className="font-display font-weight-display text-5xl leading-none tracking-tight md:text-6xl">
+              <p className="font-display font-weight-display text-5xl leading-none tracking-tight">
                 <StatNumber value={stat.value} suffix={stat.suffix} />
               </p>
               <p className="text-muted-foreground text-sm">{stat.label}</p>

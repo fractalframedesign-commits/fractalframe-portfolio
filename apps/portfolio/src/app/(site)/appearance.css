@@ -1,0 +1,202 @@
+/* Site-wide Appearance: the styles behind each choice in the Appearance panel.
+   Options are listed in src/lib/appearance.ts and written to <html> as
+   data-look, data-font, data-contrast, data-bg and data-accent.
+   Drawing mode has its own paper look, so looks and backgrounds step aside there.
+   Project demos ([data-preview]) define their own tokens and stay as designed. */
+
+:root {
+  /* Background presets, also used by the panel's swatches */
+  --appearance-dawn:
+    radial-gradient(70% 55% at 85% 100%, rgb(255 214 190 / 0.9), transparent),
+    linear-gradient(rgb(195 211 246), rgb(217 214 244) 40%, rgb(239 217 230) 72%, rgb(251 228 216));
+  --appearance-lagoon:
+    radial-gradient(60% 50% at 10% 100%, rgb(186 236 222 / 0.9), transparent),
+    linear-gradient(170deg, rgb(169 216 234), rgb(200 231 239) 40%, rgb(228 242 244) 75%, rgb(244 248 249));
+  --appearance-dusk:
+    radial-gradient(85% 60% at 50% 112%, rgb(244 160 116), rgb(235 167 198) 32%, rgb(235 167 198 / 0) 72%),
+    linear-gradient(rgb(143 159 230), rgb(170 166 230) 38%, rgb(214 182 224) 70%, rgb(240 194 207));
+  --appearance-mist:
+    radial-gradient(60% 50% at 80% 0%, rgb(255 255 255 / 0.8), transparent),
+    linear-gradient(rgb(207 213 220), rgb(226 230 234) 55%, rgb(238 240 242));
+  --appearance-meadow:
+    radial-gradient(65% 50% at 15% 100%, rgb(220 242 190 / 0.9), transparent),
+    linear-gradient(175deg, rgb(185 220 203), rgb(211 234 214) 40%, rgb(232 242 223) 75%, rgb(246 248 236));
+  --appearance-sand:
+    radial-gradient(60% 50% at 90% 0%, rgb(255 255 255 / 0.75), transparent),
+    linear-gradient(rgb(227 213 193), rgb(236 225 209) 45%, rgb(245 238 227) 80%, rgb(250 246 239));
+  --appearance-night:
+    radial-gradient(70% 45% at 50% 110%, rgb(96 140 240 / 0.75), transparent),
+    linear-gradient(rgb(4 6 15), rgb(10 18 51) 45%, rgb(20 42 120) 78%, rgb(47 91 196));
+  --appearance-aurora:
+    radial-gradient(60% 45% at 18% 105%, rgb(64 200 170 / 0.55), transparent),
+    radial-gradient(55% 40% at 85% -5%, rgb(124 96 224 / 0.45), transparent),
+    linear-gradient(rgb(5 9 13), rgb(10 25 32) 50%, rgb(14 43 49));
+  --appearance-ember:
+    radial-gradient(70% 45% at 50% 110%, rgb(236 118 70 / 0.6), transparent),
+    linear-gradient(rgb(11 8 7), rgb(29 15 12) 50%, rgb(58 25 16));
+  /* The soft backdrop Glass frosts when no background is picked */
+  --appearance-glass:
+    radial-gradient(55% 45% at 12% 6%, rgb(223 229 241), transparent),
+    radial-gradient(50% 45% at 94% 96%, rgb(235 227 236), transparent),
+    linear-gradient(rgb(238 240 243), rgb(228 230 235));
+
+  /* Accent presets */
+  --appearance-sky: oklch(0.664 0.172 222);
+  --appearance-blue: oklch(0.562 0.214 262);
+  --appearance-violet: oklch(0.528 0.19 285);
+  --appearance-teal: oklch(0.6 0.11 184);
+  --appearance-orange: oklch(0.64 0.19 45);
+  --appearance-rose: oklch(0.6 0.2 5);
+  --appearance-graphite: oklch(0.37 0.012 286);
+
+  /* Card elevation for the Glass look */
+  --shadow-glass:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.55),
+    0 0 0 1px rgb(24 24 27 / 0.07), 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 28px -8px rgb(0 0 0 / 0.12);
+}
+
+.dark {
+  --appearance-glass:
+    radial-gradient(55% 45% at 12% 6%, rgb(35 40 54), transparent),
+    radial-gradient(50% 45% at 94% 96%, rgb(43 36 49), transparent),
+    linear-gradient(rgb(20 21 25), rgb(27 28 33));
+  --shadow-glass:
+    inset 0 1px 0 rgb(255 255 255 / 0.1), inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 0 0 1px rgb(0 0 0 / 0.25), 0 12px 32px -8px rgb(0 0 0 / 0.4);
+}
+
+/* ---------- Selection ----------
+   UI Stacks' select tokens: the colour of whatever is current (the active nav
+   link). Fixed on purpose: a near-black pill with white text in every mode,
+   look and accent, so the current page always reads the same way. */
+
+:root {
+  --select: oklch(0.21 0.006 286);        /* #18181b */
+  --select-soft: oklch(0.21 0.006 286);
+  --select-text: oklch(0.985 0 0);
+  --select-line: oklch(0.21 0.006 286 / 20%);
+}
+
+/* ---------- Look ---------- */
+
+/* Glass: cards and menus frost a soft backdrop */
+:root[data-look='glass']:not(.drawing, .drawing-dark) {
+  --card: oklch(1 0 0 / 0.68);
+  --popover: oklch(1 0 0 / 0.78);
+}
+:root.dark[data-look='glass'] {
+  --card: rgb(34 36 46 / 0.55);
+  --popover: rgb(40 42 54 / 0.78);
+}
+:root[data-look='glass']:not(.drawing, .drawing-dark)
+  :is([data-slot='card'], [data-slot='popover-content'], .bg-card):not([data-preview] *) {
+  border-color: transparent;
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(24px) saturate(1.6);
+}
+
+/* Studio: flat, with soft fills in place of lines */
+:root[data-look='studio']:not(.drawing, .drawing-dark) {
+  --background: oklch(0.973 0.001 286);
+  --card: oklch(1 0 0);
+  --secondary: oklch(0.955 0.002 286);
+  --muted: oklch(0.955 0.002 286);
+  --accent: oklch(0.93 0.003 286);
+  --border: transparent;
+  --sidebar-border: transparent;
+}
+:root.dark[data-look='studio'] {
+  --background: oklch(0.205 0.004 286);
+  --card: oklch(0.27 0.005 286);
+  --secondary: oklch(0.24 0.004 286);
+  --muted: oklch(0.24 0.004 286);
+  --accent: oklch(0.32 0.006 286);
+}
+
+/* ---------- Background ---------- */
+
+:root[data-look='glass']:not([data-bg], .drawing, .drawing-dark) body {
+  background: var(--appearance-glass) fixed;
+}
+:root[data-bg='dawn']:not(.dark, .drawing, .drawing-dark) body { background: var(--appearance-dawn) fixed; }
+:root[data-bg='lagoon']:not(.dark, .drawing, .drawing-dark) body { background: var(--appearance-lagoon) fixed; }
+:root[data-bg='dusk']:not(.dark, .drawing, .drawing-dark) body { background: var(--appearance-dusk) fixed; }
+:root[data-bg='mist']:not(.dark, .drawing, .drawing-dark) body { background: var(--appearance-mist) fixed; }
+:root[data-bg='meadow']:not(.dark, .drawing, .drawing-dark) body { background: var(--appearance-meadow) fixed; }
+:root[data-bg='sand']:not(.dark, .drawing, .drawing-dark) body { background: var(--appearance-sand) fixed; }
+:root.dark[data-bg='night'] body { background: var(--appearance-night) fixed; }
+:root.dark[data-bg='aurora'] body { background: var(--appearance-aurora) fixed; }
+:root.dark[data-bg='ember'] body { background: var(--appearance-ember) fixed; }
+
+/* A background only shows in the mode it is drawn for (Light/Dark is the nav bar toggle);
+   in the other mode the page falls back to plain, or Glass's soft backdrop */
+:root[data-look='glass']:not(.drawing, .drawing-dark):is(
+    [data-bg='plain'], :not(.dark)[data-bg='night'], :not(.dark)[data-bg='aurora'], :not(.dark)[data-bg='ember'],
+    .dark[data-bg='dawn'], .dark[data-bg='lagoon'], .dark[data-bg='dusk'],
+    .dark[data-bg='mist'], .dark[data-bg='meadow'], .dark[data-bg='sand']
+  ) body {
+  background: var(--appearance-glass) fixed;
+}
+
+/* A picture behind the page replaces the dot grid */
+:root:is([data-bg], [data-look='glass']):not(.drawing, .drawing-dark) .bg-dot-grid {
+  display: none;
+}
+
+/* ---------- Accent ---------- */
+
+:root[data-accent='sky'] { --accent-pick: var(--appearance-sky); }
+:root[data-accent='blue'] { --accent-pick: var(--appearance-blue); }
+:root[data-accent='violet'] { --accent-pick: var(--appearance-violet); }
+:root[data-accent='teal'] { --accent-pick: var(--appearance-teal); }
+:root[data-accent='orange'] { --accent-pick: var(--appearance-orange); }
+:root[data-accent='rose'] { --accent-pick: var(--appearance-rose); }
+:root[data-accent='graphite'] { --accent-pick: var(--appearance-graphite); }
+
+/* The site's blue scale, rebuilt from the picked accent */
+:root[data-accent] {
+  --primary-base: var(--accent-pick);
+  --primary-inactive: oklch(from var(--accent-pick) 0.977 calc(c * 0.08) h);
+  --primary-subtle: oklch(from var(--accent-pick) 0.955 calc(c * 0.18) h);
+  --primary-darker: oklch(from var(--accent-pick) 0.354 calc(c * 0.63) h);
+  --primary-dark: oklch(from var(--accent-pick) 0.212 calc(c * 0.4) h);
+  --info-base: var(--accent-pick);
+  --chart-1: var(--accent-pick);
+  --sidebar-primary: var(--accent-pick);
+  --ring: var(--accent-pick);
+}
+:root.dark[data-accent] {
+  /* On dark, a deep accent (Graphite, Violet) is lifted so icons and links stay readable */
+  --primary-base: oklch(from var(--accent-pick) max(l, 0.7) c h);
+  --primary-inactive: oklch(from var(--accent-pick) 0.192 calc(c * 0.23) h);
+  --primary-subtle: oklch(from var(--accent-pick) 0.228 calc(c * 0.3) h);
+  --primary-darker: oklch(from var(--accent-pick) 0.775 calc(c * 0.75) h);
+  --primary-dark: oklch(from var(--accent-pick) 0.875 calc(c * 0.5) h);
+}
+
+/* ---------- Font ---------- */
+
+/* Display and body text both read --font-inter, so swapping it swaps the site */
+:root[data-font='serif'] body {
+  --font-inter: var(--font-source-serif), Georgia, serif;
+}
+:root[data-font='mono'] body {
+  --font-inter: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ---------- Contrast ---------- */
+
+:root[data-contrast='high'] {
+  --foreground: oklch(0 0 0);
+  --muted-foreground: oklch(0.4 0.016 286);
+  --text-subtle: oklch(0.4 0.016 286);
+  --border: oklch(0.78 0 0);
+  --input: oklch(0.7 0 0);
+}
+:root.dark[data-contrast='high'] {
+  --foreground: oklch(1 0 0);
+  --muted-foreground: oklch(0.86 0.01 286);
+  --text-subtle: oklch(0.86 0.01 286);
+  --border: oklch(0.45 0 0);
+  --input: oklch(0.52 0 0);
+}
