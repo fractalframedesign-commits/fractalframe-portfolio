@@ -12,7 +12,8 @@
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "dev:portfolio": "turbo dev --filter=portfolio",
-    "build:portfolio": "turbo build --filter=portfolio"
+    "build:portfolio": "turbo build --filter=portfolio",
+    "dev:finance-video": "turbo dev --filter=finance-video"
   },
   "devDependencies": {
     "shadcn": "^4.23.0",

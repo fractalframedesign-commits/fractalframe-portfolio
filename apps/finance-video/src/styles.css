@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+/* The Finance Dashboard palette: brand inputs, shadcn tokens, glass recipe */
+@import '../../portfolio/src/components/project-demos/finance-dashboard/theme.css';
+
+/* Tailwind only scans this app by default; the widgets live in the portfolio */
+@source '../../portfolio/src/components/project-demos/finance-dashboard';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Same token names the portfolio maps, so the widgets' classes resolve */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: var(--video-font);
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The wall shows dozens of widgets in 3D; frosting each one would crawl, so they go solid */
+.wall-solid * {
+  backdrop-filter: none !important;
+}

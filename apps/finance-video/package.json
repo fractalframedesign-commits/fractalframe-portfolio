@@ -1,0 +1,26 @@
+{
+  "name": "finance-video",
+  "version": "1.0.0",
+  "description": "Finance Dashboard showreel, built from the real widgets",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio --port 3102",
+    "render": "remotion render FinanceShowreel out/finance-showreel.mp4",
+    "still": "remotion still FinanceShowreel out/still.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.538",
+    "@remotion/google-fonts": "4.0.538",
+    "@remotion/tailwind-v4": "4.0.538",
+    "lucide-react": "^0.562.0",
+    "motion": "^12.26.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "remotion": "4.0.538",
+    "tailwindcss": "4.2.4"
+  },
+  "devDependencies": {
+    "@kiran/typescript-config": "*"
+  }
+}

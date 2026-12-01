@@ -1,0 +1,16 @@
+{
+  "extends": "@kiran/typescript-config/base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "../portfolio/src/*"
+      ]
+    },
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "src",
+    "remotion.config.ts"
+  ]
+}
