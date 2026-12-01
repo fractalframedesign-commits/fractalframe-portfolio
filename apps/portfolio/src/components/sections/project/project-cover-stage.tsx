@@ -57,7 +57,7 @@ export default function ProjectCoverStage({
             }
           : undefined
       }
-      className={cn('bg-background text-foreground absolute inset-0 block', className)}
+      className={cn('bg-background bg-(image:--canvas) text-foreground absolute inset-0 block', className)}
     >
       <Stage />
     </span>

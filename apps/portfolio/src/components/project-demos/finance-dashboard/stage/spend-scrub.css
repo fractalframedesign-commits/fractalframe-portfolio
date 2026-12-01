@@ -1,0 +1,59 @@
+/* One glass card, inset at the top and running off the bottom */
+.fs-card {
+  top: 24px;
+  left: 16px;
+  right: 16px;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-height: 420px;
+  padding: 24px 22px;
+}
+
+.fs-head { display: grid; gap: 4px; }
+.fs-label { color: var(--ss-text); font-size: 13px; margin-top: 10px; }
+
+.fs-value {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The day under the pointer: a hairline and a dot on the line */
+.fs-plot { position: relative; }
+
+.fs-hair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--ss-line);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.fs-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 2px solid var(--ss-surface);
+  border-radius: 50%;
+  background: var(--ss-accent);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.2);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.fs-hair[data-on],
+.fs-dot[data-on] { opacity: 1; }
+
+.fs-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -8px;
+  color: var(--ss-text-faint);
+  font-size: 12px;
+}

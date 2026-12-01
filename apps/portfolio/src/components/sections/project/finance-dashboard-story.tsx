@@ -4,7 +4,12 @@ import Link from 'next/link';
 
 import { BudgetUsedCard } from '@/components/project-demos/finance-dashboard/BudgetUsedCard';
 import { FinanceDashboard } from '@/components/project-demos/finance-dashboard/FinanceDashboard';
+import { FinanceWidgets } from '@/components/project-demos/finance-dashboard/FinanceWidgets';
 import { SpendingBreakdownCard } from '@/components/project-demos/finance-dashboard/SpendingBreakdownCard';
+import FreezeCard from '@/components/project-demos/finance-dashboard/stage/freeze-card';
+import PaydayStage from '@/components/project-demos/finance-dashboard/stage/payday-stage';
+import SpendScrub from '@/components/project-demos/finance-dashboard/stage/spend-scrub';
+import WatchlistReorder from '@/components/project-demos/finance-dashboard/stage/watchlist-reorder';
 import { WeeklySpendingCard } from '@/components/project-demos/finance-dashboard/WeeklySpendingCard';
 import { cn } from '@/lib/utils';
 
@@ -43,6 +48,10 @@ const STORY = {
     title: 'Try it',
     body: 'All 14 widgets as one dashboard. The grid goes from four columns to two to one on smaller screens, and every widget still works on its own.',
   },
+  more: {
+    title: 'More widgets',
+    body: 'Twelve bigger widgets in the same family: balance, activity, cards, limits, bills, invoices, payouts, currency, loans and tax. Every one is live, so try the sliders, switches and buttons.',
+  },
   thinking: {
     title: 'The thinking behind it',
     body: 'I wrote about why the best dashboards are recognised at a glance, not read line by line.',
@@ -64,7 +73,7 @@ const Demo = ({
   <div
     data-project="finance"
     data-preview="finance"
-    className={cn('bg-background text-foreground overflow-hidden rounded-3xl', className)}
+    className={cn('bg-background bg-(image:--canvas) text-foreground overflow-hidden rounded-3xl', className)}
   >
     {children}
   </div>
@@ -152,8 +161,42 @@ export default function FinanceDashboardStory() {
           <Body>{STORY.demo.body}</Body>
         </Prose>
         <div className="bigger-container">
-          <Demo>
+          {/* No backdrop here: the cards sit straight on the page */}
+          <Demo className="overflow-visible rounded-none bg-transparent bg-none">
             <FinanceDashboard />
+          </Demo>
+        </div>
+      </section>
+
+      <section aria-labelledby="more" className="space-y-8">
+        <Prose id="more" title={STORY.more.title}>
+          <Body>{STORY.more.body}</Body>
+        </Prose>
+        <div className="bigger-container space-y-6">
+          {/* A payout, told in motion: the widgets' story before the widgets themselves */}
+          <Demo>
+            <PaydayStage />
+          </Demo>
+          {/* Three smaller moments: read a chart, freeze a card, reorder a list */}
+          <ul className="grid gap-6 md:grid-cols-3">
+            <li>
+              <Demo>
+                <SpendScrub />
+              </Demo>
+            </li>
+            <li>
+              <Demo>
+                <FreezeCard />
+              </Demo>
+            </li>
+            <li>
+              <Demo>
+                <WatchlistReorder />
+              </Demo>
+            </li>
+          </ul>
+          <Demo className="overflow-visible rounded-none bg-transparent bg-none">
+            <FinanceWidgets />
           </Demo>
         </div>
       </section>

@@ -12,7 +12,7 @@
   overflow: hidden;
   width: 100%;
   aspect-ratio: 900 / 500;
-  background: var(--background);
+  background: var(--canvas, none), var(--background);
 }
 
 /* The bento at its real size; the camera moves the whole world */

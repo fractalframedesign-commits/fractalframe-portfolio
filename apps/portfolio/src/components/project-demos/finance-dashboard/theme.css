@@ -5,6 +5,7 @@
   --brand-primary: #7c5cfc;
   --brand-success: #a3e635;
   --brand-destructive: #fb4570;
+  --brand-warning: #d99a1e;
 
   /* Header accents for the showcase shell */
   --accent-1: var(--brand-primary);
@@ -48,6 +49,29 @@
   --chart-1: var(--primary);
   --chart-2: var(--success);
   --chart-3: var(--destructive);
+  /* Soft lilac and deep ink, for card faces and chart tracks */
+  --chart-4: oklch(from var(--primary) 0.86 0.07 h);
+  --chart-5: oklch(from var(--primary) 0.3 0.04 h);
+
+  /* Pending and close-to-limit states */
+  --warning: var(--brand-warning);
+  --warning-text: oklch(from var(--brand-warning) 0.5 c h);
+  --success-text: oklch(from var(--brand-success) 0.5 c h);
+
+  /* Glass look: a soft tinted canvas with frosted cards on top.
+     The canvas tints come from the brand, so they recolour with it. */
+  --canvas:
+    radial-gradient(55% 45% at 12% 6%, oklch(from var(--primary) 0.93 0.04 h), transparent),
+    radial-gradient(50% 45% at 94% 96%, oklch(from var(--destructive) 0.94 0.03 h), transparent),
+    linear-gradient(oklch(0.955 0.004 265), oklch(0.925 0.006 265));
+  --glass: color-mix(in oklab, var(--card) 68%, transparent);
+  --glass-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.9), inset 0 0 0 1px oklch(1 0 0 / 0.55),
+    0 0 0 1px color-mix(in oklab, var(--foreground) 7%, transparent),
+    0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px oklch(0 0 0 / 0.05);
+  --pill-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 1px 2px oklch(0 0 0 / 0.08), 0 2px 6px oklch(0 0 0 / 0.06);
 }
 
 [data-preview='finance'].dark,
@@ -60,4 +84,17 @@
   --muted-foreground: #8a8a8f;
   --accent: oklch(from var(--primary) 0.3 0.09 h);
   --border: #262629;
+  --chart-4: oklch(from var(--primary) 0.45 0.1 h);
+  --warning-text: oklch(from var(--brand-warning) 0.8 c h);
+  --success-text: var(--brand-success);
+
+  --canvas:
+    radial-gradient(55% 45% at 12% 6%, oklch(from var(--primary) 0.3 0.08 h), transparent),
+    radial-gradient(50% 45% at 94% 96%, oklch(from var(--destructive) 0.26 0.06 h), transparent),
+    linear-gradient(oklch(0.17 0.006 265), oklch(0.13 0.006 265));
+  --glass: color-mix(in oklab, var(--card) 55%, transparent);
+  --glass-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.08), inset 0 0 0 1px oklch(1 0 0 / 0.05),
+    0 0 0 1px oklch(0 0 0 / 0.4), 0 8px 24px oklch(0 0 0 / 0.3);
+  --pill-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.4);
 }

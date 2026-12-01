@@ -7,7 +7,7 @@ import FinanceDashboardStory from './finance-dashboard-story';
 afterEach(cleanup);
 
 describe('FinanceDashboardStory', () => {
-  it('reads the brief, decisions, the demo, then the thinking', () => {
+  it('reads the brief, decisions, the demo, more widgets, then the thinking', () => {
     const { container } = render(<FinanceDashboardStory />);
 
     expect(
@@ -16,6 +16,7 @@ describe('FinanceDashboardStory', () => {
       'The brief',
       'What I decided, and why',
       'Try it',
+      'More widgets',
       'The thinking behind it',
     ]);
   });
