@@ -31,10 +31,10 @@ export const LOCATION = {
 };
 
 /** Showcase projects on the home page Highlights row, in order */
+// Shipped work first; the password-locked fintech kit stays on /projects
 export const HIGHLIGHT_PROJECT_SLUGS = [
-  'fintech-components',
+  'rakuten-link',
   'finance-dashboard',
-  'smart-home-dashboard',
 ] as const;
 
 /** Articles in the home page Writing list, in order */

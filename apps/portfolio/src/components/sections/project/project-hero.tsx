@@ -2,12 +2,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { Card } from '@/components/ui/card';
+import { hasCoverStage } from '@/lib/cover-stages';
 import { cn } from '@/lib/utils';
 
+import ProjectCoverStage from './project-cover-stage';
 import ProjectCoverVideo from './project-cover-video';
 import ProjectImagePlaceholder from './project-image-placeholder';
 
 interface ProjectHeroProps {
+  slug?: string;
   name: string;
   liveUrl?: string;
   coverImage: string;
@@ -19,6 +22,7 @@ interface ProjectHeroProps {
 }
 
 const ProjectHero = ({
+  slug,
   name,
   liveUrl,
   coverImage,
@@ -57,6 +61,7 @@ const ProjectHero = ({
         <Card className="flex aspect-video items-center justify-center overflow-hidden p-0">
           <div className={cn('relative size-full', wrapperClassName)}>
             <CoverMedia
+              slug={slug}
               name={name}
               coverImage={coverImage}
               coverVideo={coverVideo}
@@ -72,16 +77,25 @@ const ProjectHero = ({
 
 type CoverMediaProps = Pick<
   ProjectHeroProps,
-  'name' | 'coverImage' | 'coverVideo' | 'imagePlaceholder' | 'imageClassName'
+  | 'slug'
+  | 'name'
+  | 'coverImage'
+  | 'coverVideo'
+  | 'imagePlaceholder'
+  | 'imageClassName'
 >;
 
 const CoverMedia = ({
+  slug,
   name,
   coverImage,
   coverVideo,
   imagePlaceholder,
   imageClassName,
 }: CoverMediaProps) => {
+  if (slug && hasCoverStage(slug)) {
+    return <ProjectCoverStage slug={slug} />;
+  }
   if (coverVideo) {
     return (
       <ProjectCoverVideo

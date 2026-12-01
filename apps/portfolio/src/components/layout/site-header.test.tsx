@@ -14,7 +14,7 @@ describe('SiteHeader', () => {
 
     const home = screen.getByRole('link', { name: /Kiran Pingle/ });
     expect(home.getAttribute('href')).toBe('/');
-    expect(within(home).getByText('Product Designer')).toBeTruthy();
+    expect(within(home).getByText('Product Design Director')).toBeTruthy();
     expect(
       screen.queryByRole('link', { name: /Kiran Pingle.*Kiran Pingle/ }),
     ).toBeNull();
@@ -29,6 +29,7 @@ describe('SiteHeader', () => {
       'Projects',
       'Profile',
       'Stories',
+      'Playground',
     ]);
     expect(links[0].getAttribute('href')).toBe('/');
   });

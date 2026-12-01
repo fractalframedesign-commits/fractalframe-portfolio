@@ -2,15 +2,18 @@
 @import 'tw-animate-css';
 @plugin '@tailwindcss/typography';
 @import '../../styles/drawing.css';
+@import './appearance.css';
+/* The playground experiments live in a package, so Tailwind is told to read their classes */
+@source '../../../../../packages/playground/src';
 
 @custom-variant dark (&:is(.dark *, .drawing-dark *));
 
 @theme inline {
   /* StyleGlide */
-  --display-weight: 600;
+  --display-weight: 500; /* UI Stacks headings: medium, tightly tracked */
   --text-weight: 500;
-  --font-display: var(--font-geist-sans);
-  --font-text: var(--font-geist-sans);
+  --font-display: var(--font-inter);
+  --font-text: var(--font-inter);
   --font-serif: var(--font-source-serif, 'Georgia', serif);
   --font-hand: var(--font-caveat, cursive);
 
@@ -58,6 +61,11 @@
 
   /* Design system tokens */
   --color-primary-base: var(--primary-base);
+  /* Selected states (UI Stacks' select tokens), built from the accent */
+  --color-select: var(--select);
+  --color-select-soft: var(--select-soft);
+  --color-select-text: var(--select-text);
+  --color-select-line: var(--select-line);
   --color-primary-inactive: var(--primary-inactive);
   --color-primary-subtle: var(--primary-subtle);
   --color-primary-darker: var(--primary-darker);
@@ -120,29 +128,29 @@
 
 :root {
   --radius: 0.375rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0 0);
+  --background: oklch(0.994 0 0); /* #fdfdfd UI Stacks canvas */
+  --foreground: oklch(0.21 0.006 286); /* #18181b */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0 0);
+  --card-foreground: oklch(0.21 0.006 286);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0 0);
-  --primary: oklch(0.141 0 0);
+  --popover-foreground: oklch(0.21 0.006 286);
+  --primary: oklch(0.21 0.006 286);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.968 0 0);
-  --secondary-foreground: oklch(0.141 0 0);
-  --muted: oklch(0.968 0 0);
-  --muted-foreground: oklch(0.552 0.016 286);
-  --accent: oklch(0.968 0 0);
-  --accent-foreground: oklch(0.21 0 0);
+  --secondary: oklch(0.967 0.001 286); /* #f4f4f5 surface-muted */
+  --secondary-foreground: oklch(0.21 0.006 286);
+  --muted: oklch(0.967 0.001 286);
+  --muted-foreground: oklch(0.442 0.017 286); /* #52525b on-surface-muted */
+  --accent: oklch(0.967 0.001 286);
+  --accent-foreground: oklch(0.21 0.006 286);
   --destructive: oklch(0.577 0.245 27.33);
   --destructive-foreground: oklch(0.985 0 0);
   --success: oklch(0.586 0.166 142.5);
   /* Green for text: 5.15:1 on white, 4.72:1 on muted surfaces */
   --success-text: oklch(0.52 0.166 142.5);
   --success-hover: oklch(0.507 0.145 142.5);
-  --border: oklch(0.918 0 0);
-  --input: oklch(0.918 0 0);
-  --ring: oklch(0.21 0 0);
+  --border: oklch(0.92 0.004 286); /* #e4e4e7 */
+  --input: oklch(0.871 0.006 286); /* #d4d4d8 border-strong */
+  --ring: oklch(0.21 0.006 286);
   --logo: #131313;
   --chart-1: oklch(0.646 0.177 36);
   --chart-2: oklch(0.6 0.1 179);
@@ -159,11 +167,11 @@
   --sidebar-ring: oklch(0.705 0.015 286);
 
   /* Primary — blue */
-  --primary-base: oklch(0.664 0.172 222);      /* #1DA6F6 blue 500 */
-  --primary-inactive: oklch(0.977 0.012 220);  /* #F0F8FF blue 50 */
-  --primary-subtle: oklch(0.955 0.030 218);    /* #DFF0FF blue 100 */
-  --primary-darker: oklch(0.354 0.108 239);    /* #045288 blue 800 */
-  --primary-dark: oklch(0.212 0.070 242);      /* #072B4A blue 950 */
+  --primary-base: oklch(0.56 0.214 262);       /* #1e69f0 UI Stacks blue */
+  --primary-inactive: oklch(0.97 0.014 262);
+  --primary-subtle: oklch(0.93 0.038 262);
+  --primary-darker: oklch(0.42 0.17 263);
+  --primary-dark: oklch(0.27 0.1 265);
 
   /* Background */
   --bg-base: oklch(1 0 0);                     /* #FFFFFF base white */
@@ -177,13 +185,13 @@
   --border-inactive: oklch(0.816 0 0);         /* #CCCCCC boulder 200 */
 
   /* Text */
-  --text-base: oklch(0.141 0 0);               /* #22222A boulder 950 */
-  --text-subtle: oklch(0.552 0.016 286);       /* #757575 boulder 500 */
+  --text-base: oklch(0.21 0.006 286);
+  --text-subtle: oklch(0.442 0.017 286);
   --text-soft: oklch(0.704 0 0);               /* #A8A8A8 boulder 300 */
   --text-inactive: oklch(0.816 0 0);           /* #CCCCCC boulder 200 */
 
   /* Icon */
-  --icon-base: oklch(0.141 0 0);               /* #22222A boulder 950 */
+  --icon-base: oklch(0.21 0.006 286);
   --icon-subtle: oklch(0.704 0 0);             /* #A8A8A8 boulder 300 */
   --icon-on-color: oklch(1 0 0);               /* #FFFFFF white */
   --icon-inactive: oklch(0.816 0 0);           /* #CCCCCC boulder 200 */
@@ -191,7 +199,7 @@
   /* Alert */
   --success-base: oklch(0.586 0.166 142.5);    /* green 500 */
   --error-base: oklch(0.577 0.245 27.33);      /* #F14C43 red 500 */
-  --info-base: oklch(0.664 0.172 222);         /* #1DA6F6 blue 500 */
+  --info-base: oklch(0.56 0.214 262);
   --warning-base: oklch(0.648 0.223 43);       /* #F65E1D orange 500 */
 }
 
@@ -234,11 +242,11 @@
   --sidebar-ring: oklch(0.552 0.016 286);
 
   /* Primary — blue */
-  --primary-base: oklch(0.664 0.172 222);
-  --primary-inactive: oklch(0.192 0.040 232);
-  --primary-subtle: oklch(0.228 0.052 230);
-  --primary-darker: oklch(0.775 0.130 220);
-  --primary-dark: oklch(0.875 0.085 218);
+  --primary-base: oklch(0.68 0.17 260); /* UI Stacks blue, lifted for dark */
+  --primary-inactive: oklch(0.2 0.05 262);
+  --primary-subtle: oklch(0.25 0.07 262);
+  --primary-darker: oklch(0.8 0.11 258);
+  --primary-dark: oklch(0.89 0.06 255);
 
   /* Background */
   --bg-base: oklch(0.141 0 0);
@@ -325,6 +333,24 @@
   --warning-base: oklch(0.96 0 0);
 }
 
+/* What I do: follows the page theme. --primary is the accent the visitor picks
+   (set inline by the section); --what-i-do-ink is that accent darkened enough to
+   read on a light page. Shadows are rgba because motion animates them. */
+.what-i-do {
+  --primary-foreground: oklch(0 0 0);
+  --what-i-do-ink: color-mix(in oklch, var(--primary) 68%, black);
+  --shadow-rest: 0 4px 12px -4px rgba(0, 0, 0, 0.12);
+  --shadow-lift: 0 18px 40px -8px rgba(0, 0, 0, 0.25);
+  /* depth in light mode; dark mode relies on the edge light */
+  --panel-shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px -12px oklch(0 0 0 / 0.12);
+}
+:is(.dark, .drawing-dark) .what-i-do {
+  --what-i-do-ink: var(--primary);
+  --shadow-rest: 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 18px 40px -8px rgba(0, 0, 0, 0.9);
+  --panel-shadow: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -373,6 +399,35 @@ body {
   }
   .hero-padding {
     @apply py-15 md:py-20 lg:py-30;
+  }
+  /* Panel edge and face: a light that follows the pointer (--x, --y) */
+  .what-i-do-edge {
+    border-radius: 20px;
+    box-shadow: var(--panel-shadow);
+    background:
+      radial-gradient(260px circle at var(--x, -300px) var(--y, -300px), var(--primary), transparent 70%),
+      color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+  }
+  .what-i-do-face {
+    border-radius: 19px;
+    background:
+      radial-gradient(420px circle at var(--x, -500px) var(--y, -500px), color-mix(in srgb, var(--primary) 7%, transparent), transparent 65%),
+      var(--card);
+  }
+  .what-i-do-grid {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--muted-foreground) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--muted-foreground) 7%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-position: center;
+  }
+  @media (prefers-contrast: more) {
+    .what-i-do-edge {
+      background: var(--muted-foreground);
+    }
+    .what-i-do-face {
+      background: var(--background);
+    }
   }
   .link-underline {
     @apply decoration-border hover:decoration-foreground underline decoration-dotted underline-offset-4 transition-[color,text-decoration-color,text-underline-offset] duration-300 hover:underline-offset-6 rounded-xs outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;

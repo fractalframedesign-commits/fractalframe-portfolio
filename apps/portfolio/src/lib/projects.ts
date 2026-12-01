@@ -12,6 +12,15 @@ export const getProjectSlugs = projects.getSlugs;
 export const getProjectBySlug = projects.getBySlug;
 export const getAllProjects = projects.getAll;
 
+/** Drafts (placeholders still being written) stay off the public site until
+    `draft` is removed. The admin console still lists them. */
+export const isPublished = (project: Pick<ProjectFrontmatter, 'draft'>) =>
+  !project.draft;
+
+export async function getPublishedProjects(): Promise<ProjectFrontmatter[]> {
+  return (await getAllProjects()).filter(isPublished);
+}
+
 /** Frontmatter for the given slugs, in that order; unknown slugs are skipped */
 export async function getProjectsBySlugs(
   slugs: readonly string[],

@@ -1,0 +1,46 @@
+/* Shared by the Finance stages: map the Finance Dashboard tokens on
+   [data-preview='finance'] onto the Stageshow kit's, so the brand colour and
+   dark mode carry through every animation. */
+.fin-stage .ss-stage {
+  --ss-accent: var(--primary);
+  --ss-accent-soft: color-mix(in oklab, var(--primary) 12%, transparent);
+  --ss-surface: var(--card);
+  --ss-raised: var(--card);
+  --ss-well: var(--background);
+  --ss-text-strong: var(--foreground);
+  --ss-text: var(--muted-foreground);
+  --ss-text-faint: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+  --ss-line: var(--border);
+  --ss-line-faint: color-mix(in oklab, var(--border) 60%, transparent);
+  --ss-ink-1: color-mix(in oklab, var(--foreground) 7%, transparent);
+  --ss-ink-2: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --ss-ink-3: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --ss-success: var(--success);
+  --ss-success-soft: color-mix(in oklab, var(--success) 22%, transparent);
+  --ss-success-text: var(--success-text);
+  --ss-danger: var(--destructive);
+  --ss-danger-soft: color-mix(in oklab, var(--destructive) 14%, transparent);
+  --ss-danger-text: var(--destructive);
+  --ss-warning: var(--warning);
+  --ss-warning-soft: color-mix(in oklab, var(--warning) 18%, transparent);
+  --ss-warning-text: var(--warning-text);
+  --ss-shadow-lift: var(--glass-shadow), 0 16px 32px -8px oklch(0 0 0 / 0.22);
+  --ss-font: inherit;
+  overflow: hidden;
+  background: var(--background) var(--canvas);
+  font: 14px/1.4 var(--ss-font);
+  color: var(--ss-text-strong);
+}
+
+/* The Finance glass card every stage builds on */
+.fin-card {
+  position: absolute;
+  border-radius: 24px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+
+.fin-muted { color: var(--ss-text); }
+.fin-strong { font-weight: 600; }
+.fin-amount { font-variant-numeric: tabular-nums; }

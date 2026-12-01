@@ -6,36 +6,48 @@ import RakutenLinkStory from './rakuten-link-story';
 
 afterEach(cleanup);
 
-const props = {
-  role: 'I designed it from the first ideas to launch.',
-  highlights: ['One component system for phone and desktop'],
-};
-
 describe('RakutenLinkStory', () => {
-  it('reads What I did, the iterations, Try it, screens, then the design system', () => {
-    const { container } = render(<RakutenLinkStory {...props} />);
+  it('reads situation, iterations, decisions, system, demo, screens, then the outcome', () => {
+    const { container } = render(<RakutenLinkStory />);
 
     // Section headings only; the demos have headings of their own
     expect(
       [...container.querySelectorAll('h2[id]')].map((h) => h.textContent),
     ).toEqual([
-      'What I did',
+      'The situation',
       'Endless iterations',
+      'What I decided, and why',
+      'Design system',
       'Try it',
       'Screens',
-      'Design system',
+      'What happened',
     ]);
   });
 
-  it('tells your role and highlights', () => {
-    render(<RakutenLinkStory {...props} />);
+  it('explains each decision under its own heading', () => {
+    render(<RakutenLinkStory />);
 
-    expect(screen.getByText(props.role)).toBeTruthy();
-    expect(screen.getByText(props.highlights[0])).toBeTruthy();
+    const decisions = screen.getByRole('region', {
+      name: 'What I decided, and why',
+    });
+    for (const name of [
+      'Keep messaging as simple as possible',
+      'One design system, so many teams ship one product',
+    ]) {
+      expect(
+        within(decisions).getByRole('heading', { level: 3, name }),
+      ).toBeTruthy();
+    }
+  });
+
+  it('keeps screenshot slots out of the page outside development', () => {
+    render(<RakutenLinkStory />);
+
+    expect(screen.queryByText(/Add screenshot/)).toBeNull();
   });
 
   it('embeds the working phone and desktop demos', async () => {
-    render(<RakutenLinkStory {...props} />);
+    render(<RakutenLinkStory />);
 
     const tryIt = screen.getByRole('region', { name: 'Try it' });
     // The phone opens on the logo screen, then shows its tabs
@@ -52,7 +64,7 @@ describe('RakutenLinkStory', () => {
   });
 
   it('shows the foundation colours with their hex values', () => {
-    render(<RakutenLinkStory {...props} />);
+    render(<RakutenLinkStory />);
 
     const system = screen.getByRole('region', { name: 'Design system' });
     for (const hex of ['#FF008C', '#000033', '#3B3BA3']) {
@@ -61,21 +73,34 @@ describe('RakutenLinkStory', () => {
   });
 
   it('shows the phone screens in their own section', () => {
-    render(<RakutenLinkStory {...props} />);
+    render(<RakutenLinkStory />);
 
     const screens = screen.getByRole('region', { name: 'Screens' });
-    for (const name of ['Chat thread', 'Call screen', 'Keypad', 'Conversation list']) {
-      expect(within(screens).getByRole('heading', { level: 3, name })).toBeTruthy();
+    for (const name of ['Call screen', 'Keypad', 'Conversation list']) {
+      expect(
+        within(screens).getByRole('heading', { level: 3, name }),
+      ).toBeTruthy();
     }
   });
 
   it('shows the design system parts in their own section', () => {
-    render(<RakutenLinkStory {...props} />);
+    render(<RakutenLinkStory />);
 
     const system = screen.getByRole('region', { name: 'Design system' });
-    for (const name of ['Colours', 'Type', 'Icons', 'Avatar and Link badge', 'Chat states', 'Dialogs']) {
-      expect(within(system).getByRole('heading', { level: 3, name })).toBeTruthy();
+    for (const name of [
+      'Colours',
+      'Type',
+      'Icons',
+      'Avatar and Link badge',
+      'Chat states',
+      'Dialogs',
+    ]) {
+      expect(
+        within(system).getByRole('heading', { level: 3, name }),
+      ).toBeTruthy();
     }
-    expect(within(system).queryByRole('heading', { level: 3, name: 'Keypad' })).toBeNull();
+    expect(
+      within(system).queryByRole('heading', { level: 3, name: 'Keypad' }),
+    ).toBeNull();
   });
 });

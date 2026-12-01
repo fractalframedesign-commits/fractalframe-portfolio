@@ -19,9 +19,9 @@ export default async function Home() {
   });
 
   return (
-    <>
+    <div className="relative">
       <Hero />
-      <WhatIDo className="section-padding" />
+      <WhatIDo />
       <div className="section-padding">
         <Highlights projects={projects} />
       </div>
@@ -36,6 +36,6 @@ export default async function Home() {
       <div className="section-padding">
         <Experience />
       </div>
-    </>
+    </div>
   );
 }

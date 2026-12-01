@@ -5,15 +5,17 @@ import { motion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { hasCoverStage } from '@/lib/cover-stages';
 import type { ProjectFrontmatter } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
+import ProjectCoverStage from './project/project-cover-stage';
 import ProjectImagePlaceholder from './project/project-image-placeholder';
 
 type ListedProject = ProjectFrontmatter & { locked?: boolean };
 
 /** Internal links (e.g. a showcase page) go there directly; others open the case study */
-const projectHref = (project: ListedProject) =>
+export const projectHref = (project: ListedProject) =>
   project.href.startsWith('/') ? project.href : `/projects/${project.slug}`;
 
 const ProjectRow = ({ project }: { project: ListedProject }) => (
@@ -36,7 +38,9 @@ const ProjectRow = ({ project }: { project: ListedProject }) => (
       {!project.locked && (
         <span className="bg-muted outline-foreground/10 flex aspect-video items-center justify-center overflow-hidden rounded-2xl outline -outline-offset-1">
           <span className={cn('relative size-full', project.wrapperClassName)}>
-            {project.imagePlaceholder ? (
+            {hasCoverStage(project.slug) ? (
+              <ProjectCoverStage slug={project.slug} inert />
+            ) : project.imagePlaceholder ? (
               <ProjectImagePlaceholder
                 label="Project image placeholder"
                 decorative

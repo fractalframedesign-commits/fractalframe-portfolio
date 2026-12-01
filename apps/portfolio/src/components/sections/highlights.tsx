@@ -3,8 +3,9 @@ import Link from 'next/link';
 
 import SectionTitle from '@/components/section-title';
 import type { ProjectFrontmatter } from '@/lib/types';
+import { cn } from '@/lib/utils';
 
-/** Showcase projects as cover-image cards, a little wider than the reading column */
+/** Highlighted projects as cover-image cards, a little wider than the reading column */
 export default function Highlights({
   projects,
 }: {
@@ -17,14 +18,20 @@ export default function Highlights({
       <div className="container">
         <SectionTitle className="mx-auto max-w-2xl">Highlights</SectionTitle>
       </div>
-      <ul className="bigger-container grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-4">
-        {projects.map((project) => (
-          project.liveUrl && (
+      <ul
+        className={cn(
+          'bigger-container grid grid-cols-1 gap-6 sm:gap-4',
+          projects.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3',
+        )}
+      >
+        {projects.map((project) => {
+          // A live demo opens in its own window; otherwise the case study opens here
+          const demo = project.liveUrl;
+          return (
             <li key={project.slug}>
               <Link
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={demo ?? project.href}
+                {...(demo && { target: '_blank', rel: 'noopener noreferrer' })}
                 className="group block space-y-3 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <span className="bg-muted outline-foreground/10 relative block aspect-video overflow-hidden rounded-xl outline -outline-offset-1">
@@ -32,7 +39,7 @@ export default function Highlights({
                     src={project.image}
                     alt=""
                     fill
-                    sizes="(min-width: 640px) 320px, 100vw"
+                    sizes="(min-width: 640px) 480px, 100vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-102"
                   />
                 </span>
@@ -46,8 +53,8 @@ export default function Highlights({
                 </span>
               </Link>
             </li>
-          )
-        ))}
+          );
+        })}
       </ul>
     </section>
   );

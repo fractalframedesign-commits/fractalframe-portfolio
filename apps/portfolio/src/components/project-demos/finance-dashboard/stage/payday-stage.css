@@ -1,0 +1,278 @@
+/* Payday stage. Every colour comes from the Finance Dashboard tokens on
+   [data-preview='finance'], so the brand colour and dark mode carry through. */
+.fp {
+  & .ss-stage {
+    --ss-accent: var(--primary);
+    --ss-accent-soft: color-mix(in oklab, var(--primary) 12%, transparent);
+    --ss-surface: var(--card);
+    --ss-raised: var(--card);
+    --ss-text-strong: var(--foreground);
+    --ss-text: var(--muted-foreground);
+    --ss-line: var(--border);
+    --ss-line-faint: color-mix(in oklab, var(--border) 60%, transparent);
+    --ss-ink-1: color-mix(in oklab, var(--foreground) 7%, transparent);
+    --ss-ink-2: color-mix(in oklab, var(--foreground) 12%, transparent);
+    --ss-ink-3: color-mix(in oklab, var(--foreground) 9%, transparent);
+    --ss-success: var(--success);
+    --ss-success-soft: color-mix(in oklab, var(--success) 22%, transparent);
+    --ss-success-text: var(--success-text);
+    --ss-font: inherit;
+    /* A travel curve chosen for this payout story */
+    --fp-ease: cubic-bezier(0.45, 0, 0.1, 1);
+    overflow: hidden;
+    background: var(--background) var(--canvas);
+    font: 15px/1.4 var(--ss-font);
+    color: var(--ss-text-strong);
+  }
+
+  .fp-strong { font-weight: 600; }
+  .fp-muted { color: var(--ss-text); }
+
+  /* Reveals centered, then slides aside to make room. Runs off the stage foot. */
+  .fp-balance {
+    position: absolute;
+    top: 52px;
+    left: 290px;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    width: 380px;
+    height: 460px;
+    padding: 28px 28px 0;
+    border-radius: 24px;
+    background: var(--glass);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(24px) saturate(1.5);
+    opacity: 0;
+    --fp-x: 0px;
+    --fp-y: 28px;
+    transform: translate(var(--fp-x), var(--fp-y));
+    will-change: transform;
+    transition: opacity 0.9s ease, transform 1.2s var(--fp-ease);
+  }
+
+  .fp-balance[data-in] { opacity: 1; --fp-y: 0px; }
+  .fp-balance[data-aside] { --fp-x: -150px; }
+
+  .fp-total {
+    margin: 2px 0;
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ss-line);
+  }
+
+  .fp-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    height: 50px;
+    border-bottom: 1px solid var(--ss-line-faint);
+    transform: translateY(10px);
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 0.7s ease, transform 0.9s var(--fp-ease);
+  }
+
+  .fp-row[data-in] {
+    opacity: 1;
+    transform: translateY(0);
+    transition-timing-function: ease, cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .fp-bank {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--ss-ink-1);
+    box-shadow: inset 0 0 0 1px var(--ss-line);
+  }
+
+  .fp-amount { font-variant-numeric: tabular-nums; }
+
+  .fp-paid {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--ss-success-soft);
+    color: var(--ss-success-text);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  .fp-paid[data-pending] {
+    background: color-mix(in oklab, var(--warning) 18%, transparent);
+    color: var(--warning-text);
+  }
+
+  /* Arrives from the side it ends up on, a beat behind the balance moving.
+     One gutter from the balance. */
+  .fp-instant {
+    position: absolute;
+    top: 52px;
+    left: 548px;
+    display: grid;
+    gap: 20px;
+    width: 300px;
+    padding: 26px;
+    border-radius: 24px;
+    background: var(--ss-raised);
+    box-shadow: var(--glass-shadow), 0 24px 48px -12px oklch(0 0 0 / 0.18);
+    opacity: 0;
+    transform: translateX(40px);
+    will-change: transform;
+    transition: opacity 0.8s ease 0.2s, transform 1.1s var(--fp-ease) 0.2s;
+  }
+
+  .fp-instant[data-in] {
+    opacity: 1;
+    transform: translateX(0);
+    transition-timing-function: ease, cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  /* Its contents follow it in, 70ms apart */
+  .fp-instant > * {
+    position: relative;
+    transform: translateY(8px);
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 0.6s ease, transform 0.9s var(--fp-ease);
+    transition-delay: calc(0.45s + var(--i) * 70ms);
+  }
+
+  .fp-instant[data-in] > * {
+    opacity: 1;
+    transform: translateY(0);
+    transition-timing-function: ease, cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .fp-instant__head { display: flex; align-items: center; gap: 12px; }
+
+  .fp-instant__mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ss-accent-soft);
+    color: var(--ss-accent);
+  }
+
+  .fp-instant__amount {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fp-fields { display: grid; }
+
+  .fp-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 46px;
+    border-top: 1px solid var(--ss-line-faint);
+  }
+
+  .fp-dest { display: flex; align-items: center; gap: 10px; }
+  .fp-bank--sm { width: 22px; height: 22px; border-radius: 6px; }
+
+  .fp-button {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    height: 46px;
+    margin-top: 2px;
+    border-radius: 999px;
+    background: var(--ss-accent);
+    color: var(--primary-foreground);
+    font-weight: 500;
+    box-shadow: var(--pill-shadow);
+    transition: color 0.2s ease;
+  }
+
+  /* The sent state paints over in the success colour; quick, so the blend never registers */
+  .fp-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--ss-success);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .fp-button[data-sent] { color: var(--success-foreground); }
+  .fp-button[data-sent]::before { opacity: 1; }
+
+  .fp-state {
+    position: relative;
+    display: flex;
+    grid-area: 1 / 1;
+    align-items: center;
+    justify-self: center;
+    gap: 8px;
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(4px);
+    will-change: transform;
+    transition: opacity 0.18s ease, filter 0.18s ease, transform 0.18s ease;
+  }
+
+  /* The outgoing state is gone before the next arrives */
+  .fp-state[data-on] {
+    opacity: 1;
+    filter: none;
+    transform: translateY(0);
+    transition: opacity 0.35s ease 0.12s, filter 0.35s ease 0.12s, transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) 0.12s;
+  }
+
+  .fp-note {
+    position: absolute;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--ss-text-strong);
+    color: var(--background);
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(8px);
+    will-change: transform;
+    transition: opacity 0.6s ease, transform 0.9s var(--fp-ease);
+  }
+
+  .fp-note[data-in] {
+    opacity: 1;
+    transform: translateY(0);
+    transition-timing-function: ease, cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  /* Phone column: the payout card sits below its source; type stays at design size */
+  & .ss-stage[data-layout='compact'] .fp-balance { top: 24px; left: 16px; width: 326px; height: 730px; padding: 22px 22px 0; }
+  & .ss-stage[data-layout='compact'] .fp-balance[data-aside] { --fp-x: 0px; }
+  & .ss-stage[data-layout='compact'] .fp-instant { top: 318px; left: 30px; width: 312px; }
+  & .ss-stage[data-layout='compact'] .fp-total { font-size: 32px; }
+  & .ss-stage[data-layout='compact'] .fp-row:nth-last-child(-n + 3) { display: none; }
+}
+
+/* The Check on the filled button: a light ring and arc while sending, then a
+   dark disc with the tick in the success colour */
+.fp-button .ss-check__ring { stroke: color-mix(in oklab, currentColor 45%, transparent); }
+.fp-button .ss-check__arc { stroke: currentColor; }
+.fp-button .ss-check__fill { fill: currentColor; }
+.fp-button .ss-check__tick { stroke: var(--ss-success); }
+
+/* The label trimmed to cap height, so the Check centers on the letters */
+.fp-button .ss-swap { text-box: trim-both cap alphabetic; }

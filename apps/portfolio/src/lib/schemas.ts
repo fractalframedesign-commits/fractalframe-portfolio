@@ -41,6 +41,8 @@ export const projectSchema = z
     openInNewTab: z.boolean().optional(),
     image: z.string(),
     imagePlaceholder: z.boolean().optional(),
+    /** Hidden everywhere on the site (lists, pages, search) until removed */
+    draft: z.boolean().optional(),
     wrapperClassName: z.string().optional(),
     imageClassName: z.string().optional(),
     /** Muted looping video shown in the detail page's cover card instead of the image */
@@ -56,6 +58,18 @@ export const projectSchema = z
     highlights: z.array(z.string()),
     moreProjects: z.array(z.string()),
     caseStudy: projectCaseStudySchema.optional(),
+    /** At-a-glance facts under the hero, e.g. Problem, My role, Result */
+    summary: z
+      .array(
+        z.object({
+          label: z.string(),
+          /** The short headline, read at a glance */
+          text: z.string(),
+          /** One quieter supporting line */
+          detail: z.string().optional(),
+        }),
+      )
+      .optional(),
   })
   .superRefine((project, context) => {
     if (!project.imagePlaceholder && !project.image) {

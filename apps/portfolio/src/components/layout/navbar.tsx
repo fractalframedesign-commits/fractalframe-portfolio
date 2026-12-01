@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 
-import DrawingModeToggle from '@/components/drawing/drawing-mode-toggle';
+import AppearancePanel from '@/components/layout/appearance-panel';
 import { SiteHeader } from '@/components/layout/site-header';
 import { ThemeToggle } from '@/components/theme-toggle';
 
@@ -12,9 +12,10 @@ const Navbar = () => {
   return (
     <SiteHeader
       activePath={pathname}
+      // Palette opens the Appearance panel; sun/moon switches light and dark
       themeToggle={
         <div className="flex items-center gap-1">
-          <DrawingModeToggle />
+          <AppearancePanel />
           <ThemeToggle />
         </div>
       }

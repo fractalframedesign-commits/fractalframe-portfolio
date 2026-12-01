@@ -1,0 +1,64 @@
+.wr-card {
+  top: 24px;
+  left: 16px;
+  right: 16px;
+  min-height: 420px;
+  padding: 22px 14px;
+}
+
+.wr-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 8px 14px;
+}
+
+.wr-head .fin-muted { font-size: 13px; }
+
+.wr-list { position: relative; }
+
+/* Each row sits at its slot by a transform and glides between slots */
+.wr-slot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 60px;
+  will-change: transform;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lifted: on the cursor with no lag, above the rest, a touch larger */
+.wr-slot[data-lifted] {
+  z-index: 2;
+  transition: none;
+}
+
+.wr-row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto 16px;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--ss-surface) 70%, transparent);
+  transition: box-shadow 0.25s ease, scale 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wr-slot[data-lifted] .wr-row {
+  scale: 1.03;
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-lift);
+}
+
+.wr-name { font-weight: 500; }
+
+.wr-grip {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 24px;
+  color: var(--ss-text);
+  opacity: 0.6;
+}

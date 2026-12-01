@@ -11,7 +11,7 @@ type SharePayCardProps = {
   balance?: string
 }
 
-export function SharePayCard({ last4 = '2422', balance = 'AED 5,089.00' }: SharePayCardProps) {
+export function SharePayCard({ last4 = '2422', balance = '¥203,560' }: SharePayCardProps) {
   const [revealed, setRevealed] = useState(true)
 
   return (
@@ -40,7 +40,7 @@ export function SharePayCard({ last4 = '2422', balance = 'AED 5,089.00' }: Share
 
       <div>
         <p className="text-xs tracking-wide text-foreground/60">BALANCE</p>
-        <p className="mt-1 text-xl font-semibold">{revealed ? balance : 'AED ••••.••'}</p>
+        <p className="mt-1 text-xl font-semibold">{revealed ? balance : '¥•••,•••'}</p>
       </div>
     </Tile>
   )

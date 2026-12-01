@@ -16,6 +16,7 @@ import {
   getArticleBySlug,
   getArticleSlugs,
 } from '@/lib/articles';
+import { getSiteUrl } from '@/lib/site';
 import { ArticleFrontmatter } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -136,6 +137,28 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+const AUTHOR_NAME = 'Kiran Pingle';
+
+/** Structured data (schema.org Article) that search engines and importers read */
+function articleJsonLd(slug: string, frontmatter: ArticleFrontmatter) {
+  const siteUrl = getSiteUrl();
+  const url = `${siteUrl}/articles/${slug}`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: frontmatter.title,
+    description: frontmatter.description,
+    datePublished: frontmatter.date,
+    dateModified: frontmatter.date,
+    image: frontmatter.image ? [`${siteUrl}${frontmatter.image}`] : undefined,
+    author: { '@type': 'Person', name: AUTHOR_NAME, url: siteUrl },
+    publisher: { '@type': 'Person', name: AUTHOR_NAME, url: siteUrl },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    url,
+  };
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -153,11 +176,15 @@ export async function generateMetadata({
   return {
     title,
     description,
+    authors: [{ name: AUTHOR_NAME }],
+    // This page is the original, wherever else the article is republished
+    alternates: { canonical: `/articles/${slug}` },
     openGraph: {
       title,
       description,
       type: 'article',
       publishedTime: date,
+      authors: [AUTHOR_NAME],
       url: `/articles/${slug}`,
       images: image ? [{ url: image }] : undefined,
     },
@@ -211,6 +238,15 @@ export default async function ArticlePage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          // Escaping "<" stops a title or description from closing the script tag
+          __html: JSON.stringify(
+            articleJsonLd(slug, article.frontmatter),
+          ).replace(/</g, '\\u003c'),
+        }}
+      />
       <article className="section-padding relative pt-0!">
         <ArticleHero
           title={article.frontmatter.title}

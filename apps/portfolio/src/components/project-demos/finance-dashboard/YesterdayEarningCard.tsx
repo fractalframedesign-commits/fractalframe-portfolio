@@ -25,7 +25,7 @@ const defaultDays: DayValue[] = [
 ]
 
 export function YesterdayEarningCard({
-  amount = 'AED 11.02',
+  amount = '¥440',
   days = defaultDays,
   defaultSelected = 'F',
 }: YesterdayEarningCardProps) {

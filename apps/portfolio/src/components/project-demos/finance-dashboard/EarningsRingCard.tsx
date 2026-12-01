@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 import { cn } from '@/components/project-demos/finance-dashboard/lib/utils'
 import { Tile } from '@/components/project-demos/finance-dashboard/ui/tile'
@@ -18,13 +18,15 @@ type EarningsRingCardProps = {
 }
 
 export function EarningsRingCard({
-  earning = 'AED 7,855.10',
-  monthly = 'AED 2,400',
-  yearly = 'AED 14,589',
+  earning = '¥314,200',
+  monthly = '¥96,000',
+  yearly = '¥583,560',
   monthlyPercent = 67,
   yearlyPercent = 54,
 }: EarningsRingCardProps) {
   const [period, setPeriod] = useState<Period>('monthly')
+  // Unique per card, so copies of this card elsewhere on the page never trade thumbs
+  const thumbId = useId()
   const percent = period === 'monthly' ? monthlyPercent : yearlyPercent
 
   const radius = 42
@@ -68,13 +70,21 @@ export function EarningsRingCard({
             <button
               key={p}
               type="button"
+              aria-pressed={period === p}
               onClick={() => setPeriod(p)}
               className={cn(
-                'flex-1 rounded-full py-1 capitalize transition-colors',
-                period === p ? 'bg-foreground/15 text-foreground' : 'text-muted-foreground',
+                'relative flex-1 rounded-full py-1.5 capitalize transition-colors',
+                period === p ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              {p}
+              {period === p && (
+                <motion.span
+                  layoutId={thumbId}
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  className="absolute inset-0 rounded-full bg-card shadow-(--pill-shadow)"
+                />
+              )}
+              <span className="relative">{p}</span>
             </button>
           ))}
         </div>

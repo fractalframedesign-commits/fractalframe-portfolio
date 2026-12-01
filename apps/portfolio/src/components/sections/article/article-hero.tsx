@@ -60,9 +60,9 @@ export function ArticleHero({ title, date, description }: ArticleHeroProps) {
 
         <div className="border-border flex items-center justify-between gap-4 border-t pt-6 flex-wrap">
           {formattedDate && (
-            <span className="text-muted-foreground text-sm">
+            <time dateTime={date} className="text-muted-foreground text-sm">
               {formattedDate}
-            </span>
+            </time>
           )}
           <button
             className="link-underline ml-auto flex cursor-pointer items-center gap-2 hover:opacity-75 active:scale-96 transition-[opacity,transform]"

@@ -1,9 +1,8 @@
 import './globals.css';
 
-import { GeistSans } from 'geist/font/sans';
 import { MotionConfig } from 'motion/react';
 import type { Metadata } from 'next';
-import { Caveat, Source_Serif_4 } from 'next/font/google';
+import { Caveat, Inter, Source_Serif_4 } from 'next/font/google';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 
 import DrawingInspector from '@/components/drawing/drawing-inspector';
@@ -14,6 +13,7 @@ import { NavigationProvider } from '@/components/providers/navigation-provider';
 import { StyleGlideProvider } from '@/components/providers/styleglide-provider';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { APPEARANCE_SCRIPT } from '@/lib/appearance';
 import { getSiteUrl } from '@/lib/site';
 
 const sourceSerif4 = Source_Serif_4({
@@ -26,6 +26,12 @@ const sourceSerif4 = Source_Serif_4({
   adjustFontFallback: true, // size-adjust the fallback to match Source Serif 4 metrics
 });
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
 // Handwritten section titles (SectionTitle) only
 const caveat = Caveat({
   subsets: ['latin'],
@@ -36,7 +42,7 @@ const caveat = Caveat({
 
 const siteTitle = 'Kiran Pingle';
 const siteDescription =
-  'Portfolio of Kiran Pingle — Product Designer and Design Engineer with 20 years of experience building products that are as clear to use as they are to look at.';
+  'Portfolio of Kiran Pingle — Product Design Director and Design Engineer with 18+ years of experience building products that are as clear to use as they are to look at.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -51,6 +57,7 @@ export const metadata: Metadata = {
     'TypeScript',
     'TailwindCSS',
     'Portfolio',
+    'Product Design Director',
     'Product Designer',
     'Design Engineer',
     'Web Development',
@@ -117,9 +124,13 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Applies the saved Appearance choices before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: APPEARANCE_SCRIPT }} />
+      </head>
       <body
         suppressHydrationWarning
-        className={`flex min-h-screen flex-col antialiased overflow-x-hidden ${GeistSans.variable} ${sourceSerif4.variable} ${caveat.variable}`}
+        className={`flex min-h-screen flex-col antialiased overflow-x-hidden ${inter.variable} ${sourceSerif4.variable} ${caveat.variable}`}
       >
         {/* Global dot grid background */}
         <div

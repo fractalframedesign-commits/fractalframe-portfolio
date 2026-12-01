@@ -52,6 +52,8 @@ export const ProjectCard = ({ project, icon: Icon, delay = 0 }: ProjectCardProps
                 src={project.image}
                 alt=""
                 fill
+                // The card is capped at 480px (max-w-120), full width below that
+                sizes="(min-width: 480px) 480px, 100vw"
                 className={cn(
                   'object-cover transition-transform duration-500 group-hover:scale-105',
                   project.imageClassName,

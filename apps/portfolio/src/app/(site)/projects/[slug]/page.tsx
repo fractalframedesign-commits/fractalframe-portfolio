@@ -7,23 +7,22 @@ import {
   ProjectCaseStudy,
   ProjectDetails,
   ProjectHero,
+  ProjectSummary,
 } from '@/components/sections/project';
+import FinanceDashboardStory from '@/components/sections/project/finance-dashboard-story';
 import RakutenLinkStory from '@/components/sections/project/rakuten-link-story';
 import { StackGrid } from '@/components/stack-grid';
 import { getProductLevels } from '@/lib/access/cached-levels';
 import { visibleProjects } from '@/lib/access/visible';
-import {
-  getAllProjects,
-  getProjectBySlug,
-  getProjectSlugs,
-} from '@/lib/projects';
+import { getProjectBySlug, getPublishedProjects } from '@/lib/projects';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const slugs = await getProjectSlugs();
-  return slugs.map((slug) => ({ slug }));
+  // drafts get no page at all, so their URLs 404
+  const projects = await getPublishedProjects();
+  return projects.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -34,7 +33,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
 
-  if (!project) {
+  if (!project || project.frontmatter.draft) {
     return {};
   }
 
@@ -67,12 +66,12 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
 
-  if (!project) {
+  if (!project || project.frontmatter.draft) {
     notFound();
   }
 
   const { frontmatter } = project;
-  const allProjects = await getAllProjects();
+  const allProjects = await getPublishedProjects();
 
   // Get related projects specified in the MDX frontmatter
   const moreProjects = visibleProjects(
@@ -101,6 +100,7 @@ export default async function ProjectPage({
     <article>
       <AccessWatcher slug={slug} />
       <ProjectHero
+        slug={slug}
         name={frontmatter.name}
         liveUrl={frontmatter.liveUrl}
         coverImage={frontmatter.image}
@@ -111,12 +111,15 @@ export default async function ProjectPage({
         imageClassName={frontmatter.imageClassName}
       />
 
+      {frontmatter.summary && (
+        <ProjectSummary items={frontmatter.summary} className="pb-16" />
+      )}
+
       {slug === 'rakuten-link' ? (
-        // Its own order: what I did, a live demo, then the components
-        <RakutenLinkStory
-          role={frontmatter.additionalDescription}
-          highlights={frontmatter.highlights}
-        />
+        // These two tell their own story: decisions, live demos, then the outcome
+        <RakutenLinkStory />
+      ) : slug === 'finance-dashboard' ? (
+        <FinanceDashboardStory />
       ) : (
         <>
           {frontmatter.stack.length > 0 && (

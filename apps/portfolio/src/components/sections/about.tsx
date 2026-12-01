@@ -20,7 +20,7 @@ const riseVariants = {
 };
 
 const stats = [
-  { value: 15, suffix: '+', label: 'Years designing digital products' },
+  { value: 18, suffix: '+', label: 'Years designing digital products' },
   { value: 100, suffix: 'M+', label: 'Users reached at Reliance Jio' },
   { value: 4, suffix: '', label: 'Companies across my career' },
 ];
@@ -71,8 +71,8 @@ const About = () => {
             className="text-muted-foreground max-w-xl text-lg leading-relaxed"
             variants={riseVariants}
           >
-            Fifteen years of design, frontend engineering, and product strategy,
-            and what that looks like in practice.
+            Eighteen years of design, frontend engineering, and product
+            strategy, and what that looks like in practice.
           </motion.p>
         </motion.div>
       </section>
@@ -91,7 +91,7 @@ const About = () => {
               className="space-y-3"
               variants={riseVariants}
             >
-              <p className="font-display font-weight-display text-5xl leading-none tracking-tight md:text-6xl">
+              <p className="font-display font-weight-display text-5xl leading-none tracking-tight">
                 <StatNumber value={stat.value} suffix={stat.suffix} />
               </p>
               <p className="text-muted-foreground text-sm">{stat.label}</p>
